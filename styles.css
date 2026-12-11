@@ -3817,3 +3817,112 @@ body.dark-theme .ts-section { color: #F4F1EA; }
   .nav-btn-container button { white-space: nowrap; }
   .profile-btn { flex-shrink: 0; }
 }
+
+/* =========================================
+   PHONE LAYOUT
+   ========================================= */
+@media (hover: none) { .zigzoo-cursor { display: none; } }
+
+@media (max-width: 760px) {
+  .ziggy-window, .inspect-window, .p2p-drawer, .bag-drawer, .profile-drawer,
+  .ziggy-text-input, .profile-field input { box-sizing: border-box; }
+
+  /* compact header */
+  .top-sticky-header { padding-top: 10px; }
+  .navbar { padding: 0 10px; gap: 8px; }
+  .logo-section { height: 40px; gap: 8px; }
+  .logo-box { width: 34px; height: 34px; font-size: 20px; border-radius: 11px; box-shadow: 2px 2px 0 #111; }
+  .text-sec { height: auto; width: auto; }
+  .name-text { font-size: 19px; }
+  .name-text-2 { display: none; }
+  .nav-btn-container { gap: 6px; }
+  .nav-btn-container button { height: 40px; min-width: 40px; padding: 0 9px; gap: 5px; border-radius: 12px; }
+  .nav-btn-container .settings-btn, .nav-btn-container .profile-btn { width: 40px; padding: 0; }
+  .nav-btn-container .profile-btn { border-radius: 50%; padding: 3px; }
+  .cart-btn > span:not(.bag-badge) { display: none; }
+  .nav-btn-container .AI-btn { font-size: 0; }
+  .nav-btn-container .AI-btn::before { content: "🤖"; font-size: 17px; }
+  .search-sec { height: 42px; box-sizing: border-box; margin: 0; }
+  .search-input { min-width: 0; font-size: 16px; }
+  .categories { height: 46px; margin-top: 10px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .categories::-webkit-scrollbar { display: none; }
+  .categories button { font-size: 13px; padding: 7px 12px; flex-shrink: 0; }
+  .categories button:first-child { margin-left: 10px; }
+  .categories button:last-child { margin-right: 10px; }
+
+  /* hero */
+  .hero-frame { margin: 12px 10px 0; padding: 10px; gap: 10px; border-radius: 20px; box-shadow: 4px 4px 0 #111; }
+  .hero-left-panel { height: min(52vw, 26vh); min-height: 150px; border-radius: 14px; }
+  .hero-right-col { gap: 10px; }
+  .hero-right-card { height: min(60vw, 30vh); min-height: 180px; border-radius: 14px; }
+  .hero-right-card img, .hero-product-img { padding: 10px 10px 62px; }
+  .hero-add-btn { width: 100%; }
+
+  /* sections */
+  .deals-section { margin-top: 44px; padding: 16px; }
+  .spotlights-section, .standard-section, .essential-section, .winter-banner-wrap,
+  .catalog-section, .bookshelf-section { margin-top: 44px; margin-bottom: 44px; padding: 0 16px; }
+  .ziggy-banner { margin: 32px 12px 0; }
+  .spotlights-heading, .standard-heading, .essential-heading,
+  .catalog-heading, .bookshelf-heading { font-size: 27px; }
+  .deal-card { flex-basis: 78vw; }
+  .spotlight-card { padding: 16px; }
+  .tall-img-box { height: 220px; }
+  .side-img-box { height: 180px; min-height: 0; }
+  .essential-card { padding: 16px; gap: 14px; }
+  .essential-icon-box { width: 56px; height: 56px; font-size: 25px; }
+  .winter-banner { padding: 20px 16px; gap: 22px; }
+  .winter-heading { font-size: 31px; }
+  .winter-grid { grid-template-columns: minmax(0, 1fr); }
+  .catalog-img-wrap { height: 180px; }
+  .category-view-section { padding-left: 14px; padding-right: 14px; }
+  .category-banner-card { padding: 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .category-view-title { font-size: 27px; }
+  .dispatch-form { flex-direction: column; align-items: stretch; box-sizing: border-box; width: 100%; min-width: 0; }
+  .dispatch-input { box-sizing: border-box; width: 100%; min-height: 46px; font-size: 16px; }
+  .dispatch-btn { box-sizing: border-box; width: 100%; min-height: 46px; }
+
+  /* windows and drawers */
+  .p2p-drawer, .bag-drawer, .profile-drawer { height: 100dvh; box-shadow: none; border-left: 0; }
+  .bag-item-title { white-space: normal; }
+  .qty-btn, .bag-remove-btn { width: 36px; height: 36px; }
+  .ziggy-backdrop, .inspect-backdrop { padding: 10px; }
+  .ziggy-window { padding: 16px; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  .ziggy-bot-tile { width: 44px; height: 44px; font-size: 22px; }
+  .ziggy-win-left { gap: 10px; min-width: 0; }
+  .ziggy-exe-title { font-size: 14px; }
+  .ziggy-close-btn { flex-shrink: 0; width: 40px; height: 40px; }
+  .ziggy-text-input { min-width: 0; font-size: 16px; }
+  .ziggy-send-btn { padding: 0 18px; }
+  .zoom-hint-pill { display: none; }
+  .inspect-img-stage { height: 260px; min-height: 0; }
+  .inspect-title { font-size: 22px; }
+  .p2p-invite-row input, .p2p-chat-form input, .profile-field input { min-width: 0; font-size: 16px; }
+  .ar-panel select { font-size: 16px; }
+  .ar-btn, .ar-chip, .ar-tabs button { min-height: 42px; }
+}
+
+@media (max-width: 420px) {
+  .text-sec { display: none; }
+  .profile-inputs-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* very small phones */
+@media (max-width: 340px) {
+  .navbar { padding: 0 8px; gap: 6px; }
+  .logo-box { width: 28px; height: 28px; font-size: 17px; }
+  .nav-btn-container { gap: 4px; }
+  .nav-btn-container button { min-width: 36px; height: 36px; padding: 0 6px; }
+  .nav-btn-container .settings-btn, .nav-btn-container .profile-btn { width: 36px; }
+  .search-btn { padding: 6px 8px; }
+  .winter-heading { font-size: 27px; }
+}
+
+/* phone held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  .top-sticky-header { position: static; }
+  .ar-main { grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: minmax(0, 1fr); }
+  .ar-panel { border-top: 0; border-left: 2px solid #111; }
+  .ar-top { padding: 4px 12px; }
+  .ar-pill { display: none; }
+}
