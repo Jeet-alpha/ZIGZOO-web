@@ -482,3 +482,250 @@ const ESSENTIAL_SECTIONS = {
 };
 
 Object.assign(ZIGZOO_STORE.categories, ESSENTIAL_SECTIONS);
+
+// ============================================================================
+//  TWO EXTRA ROWS PER SECTION (SAMPLE products and prices - replace with real stock)
+//  Format: [badge, title, description, price in INR, emoji]
+// ============================================================================
+const EXTRA_ROWS = {
+  "Electronics": [
+    ["AUDIO", "Portable Bluetooth Speaker", "Compact speaker with deep bass.", 2499, "🔊"],
+    ["AUDIO", "True Wireless Earbuds", "Pocket case with touch controls.", 1999, "🎧"],
+    ["CAMERA", "Compact Action Camera", "Rugged body for travel clips.", 8999, "📷"],
+    ["WEARABLE", "Fitness Smartwatch", "Heart-rate and step tracking.", 3499, "⌚"],
+    ["VIDEO", "Mini LED Projector", "Small projector for movie nights.", 7499, "📽️"],
+    ["AUDIO", "Retro FM Radio", "Dial tuning with a rechargeable cell.", 1299, "📻"]
+  ],
+  "Mobiles": [
+    ["CASE", "Clear Shockproof Phone Case", "Raised edges protect the camera.", 499, "📱"],
+    ["CHARGER", "65W GaN Fast Charger", "Two USB-C ports in a small body.", 1799, "🔌"],
+    ["CABLE", "Braided USB-C Cable (2m)", "Tough nylon braiding.", 399, "➰"],
+    ["PROTECTION", "Tempered Glass (Pack of 2)", "Easy-fit screen guards.", 299, "🛡️"],
+    ["MOUNT", "Magnetic Car Phone Mount", "Holds firmly on the dashboard.", 699, "🧲"],
+    ["CREATOR", "Phone Tripod with Remote", "Extends for photos and calls.", 899, "🤳"]
+  ],
+  "Laptops": [
+    ["INPUT", "Silent Wireless Mouse", "Quiet clicks, long battery life.", 799, "🖱️"],
+    ["INPUT", "Slim Wireless Keyboard", "Low-profile keys for travel.", 1899, "⌨️"],
+    ["STORAGE", "1TB Portable SSD", "Fast backups in a pocket size.", 6999, "💾"],
+    ["DISPLAY", "24-inch Full HD Monitor", "A second screen for work.", 9499, "🖥️"],
+    ["CARRY", "Padded Laptop Sleeve (14-inch)", "Water-resistant soft lining.", 899, "💼"],
+    ["VIDEO", "1080p Webcam", "Built-in mic for meetings.", 1999, "🎥"]
+  ],
+  "Utilities": [
+    ["KITCHEN", "Insulated Steel Bottle (1L)", "Keeps drinks hot or cold.", 699, "🍶"],
+    ["KITCHEN", "Electric Kettle (1.5L)", "Auto shut-off when boiled.", 1099, "🫖"],
+    ["HOME", "Rechargeable Table Fan", "Three speeds, works unplugged.", 1499, "🌀"],
+    ["HOME", "LED Emergency Torch", "Bright beam for power cuts.", 449, "🔦"],
+    ["TOOLS", "Home Tool Kit (24 pcs)", "Everyday repair essentials.", 999, "🧰"],
+    ["TIME", "Silent Analog Alarm Clock", "No ticking, soft night light.", 549, "⏰"]
+  ],
+  "Fashion": [
+    ["APPAREL", "Cotton Crew T-Shirt", "Soft everyday fit.", 499, "👕"],
+    ["APPAREL", "Pullover Hoodie", "Warm fleece with front pocket.", 1299, "🧥"],
+    ["FOOTWEAR", "Everyday Canvas Sneakers", "Lightweight lace-ups.", 1499, "👟"],
+    ["BAGS", "Daypack Backpack (20L)", "Laptop pocket and bottle holder.", 1199, "🎒"],
+    ["ACCESSORY", "Classic Baseball Cap", "Adjustable strap.", 399, "🧢"],
+    ["ACCESSORY", "Compact Folding Umbrella", "Windproof ribs.", 599, "☂️"]
+  ],
+  "Beauty": [
+    ["LIPS", "Shea Butter Lip Balm", "Everyday moisture.", 199, "💄"],
+    ["HAIR", "Mild Daily Shampoo (300ml)", "Gentle cleansing.", 349, "🧴"],
+    ["HAIR", "Neem Wood Comb", "Wide teeth for less pulling.", 179, "🪮"],
+    ["BATH", "Handmade Soap (Pack of 3)", "Cold-process bars.", 299, "🧼"],
+    ["SKIN", "Aloe Vera Gel (200g)", "Light and cooling.", 249, "🌿"],
+    ["BATH", "Cotton Face Towels (Set of 4)", "Soft and quick drying.", 399, "🧖"]
+  ],
+  "Books": [
+    ["SKILLS", "Blank Writing Journal", "Hardbound, ruled pages.", 299, "📔"],
+    ["STORIES", "Short Stories Collection (Sample)", "Placeholder fiction title.", 249, "📕"],
+    ["SCIENCE", "Popular Science Reader (Sample)", "Placeholder science title.", 349, "📘"],
+    ["COOKING", "Home Cooking Handbook (Sample)", "Placeholder recipe title.", 399, "📗"],
+    ["ACCESSORY", "Magnetic Bookmarks (Set of 6)", "Stay put between pages.", 149, "🔖"],
+    ["ACCESSORY", "Clip-On Reading Light", "Rechargeable, warm glow.", 449, "💡"]
+  ],
+  "Furniture": [
+    ["SEATING", "Mesh Back Office Chair", "Adjustable height.", 4999, "🪑"],
+    ["DESK", "Compact Study Table", "Fits small rooms.", 3499, "🗄️"],
+    ["SEATING", "Bean Bag Cover (XL)", "Faux leather, filling not included.", 899, "🛋️"],
+    ["BEDROOM", "Bedside Table with Drawer", "Engineered wood.", 1999, "🛏️"],
+    ["DECOR", "Round Wall Mirror", "Thin metal frame.", 1299, "🪞"],
+    ["DECOR", "Indoor Planter Stand", "Holds one medium pot.", 799, "🪴"]
+  ],
+  "Pantry": [
+    ["NUTS", "Roasted Cashews (200g)", "Lightly salted.", 399, "🥜"],
+    ["SWEET", "Wild Forest Honey (250g)", "Raw and unblended.", 299, "🍯"],
+    ["TEA", "Assam CTC Tea (250g)", "Strong morning brew.", 199, "🍵"],
+    ["DRY FRUIT", "Seedless Dates (500g)", "Naturally sweet.", 279, "🌴"],
+    ["SPICE", "Whole Black Pepper (100g)", "Bold aroma.", 179, "🌶️"],
+    ["GRAIN", "Rolled Oats (1kg)", "Quick breakfast base.", 229, "🥣"]
+  ],
+  "Care": [
+    ["ORAL CARE", "Herbal Toothpaste (100g)", "Fresh minty finish.", 149, "🪥"],
+    ["BATH", "Natural Loofah (Pack of 2)", "Gentle scrub.", 199, "🧽"],
+    ["BATH", "Neem Soap Bar", "Everyday cleansing.", 99, "🧼"],
+    ["HAND CARE", "Liquid Hand Wash (500ml)", "Mild on skin.", 179, "🫧"],
+    ["SKIN", "Coconut Body Oil (200ml)", "Cold pressed.", 249, "🥥"],
+    ["KIT", "Cotton Travel Pouch", "Holds your daily kit.", 299, "👝"]
+  ],
+  "Study & Work": [
+    ["STATIONERY", "Highlighter Set (5 Colours)", "Soft shades.", 199, "🖍️"],
+    ["STATIONERY", "Sticky Notes Pack", "Four pad sizes.", 129, "🗒️"],
+    ["STATIONERY", "Mechanical Pencil Set", "With spare leads.", 179, "✏️"],
+    ["DESK", "Wooden Desk Organiser", "Keeps pens tidy.", 549, "🗃️"],
+    ["STATIONERY", "Steel Ruler and Scissors", "Basic cutting kit.", 149, "📏"],
+    ["NOTEBOOK", "Weekly Planner Pad", "Undated, 52 sheets.", 249, "🗓️"]
+  ],
+  "Healthy Bites": [
+    ["SNACK", "Trail Mix (200g)", "Nuts, seeds and raisins.", 299, "🥜"],
+    ["SNACK", "Baked Ragi Chips (100g)", "Crisp and light.", 99, "🍘"],
+    ["BAR", "Oat and Date Bars (Pack of 6)", "No-bake style.", 349, "🍫"],
+    ["SEEDS", "Roasted Pumpkin Seeds (150g)", "Lightly salted.", 219, "🎃"],
+    ["FRUIT", "Dried Mango Slices (150g)", "Chewy and tangy.", 249, "🥭"],
+    ["SNACK", "Roasted Chana (200g)", "Classic crunchy bite.", 89, "🫘"]
+  ],
+};
+
+Object.entries(EXTRA_ROWS).forEach(([name, rows]) => {
+  ZIGZOO_STORE.categories[name].items.push(
+    ...rows.map(([badge, title, desc, price, emoji]) => ({ badge, title, desc, price, img: emojiArt(emoji) }))
+  );
+});
+
+// ============================================================================
+//  TWO MORE ROWS PER SECTION (SAMPLE products and prices)
+//  Format: badge|title|description|price in INR|emoji
+// ============================================================================
+const MORE_ROWS = {
+"Electronics": `AUDIO|Bookshelf Speaker Pair|Wood-finish stereo speakers.|4999|🔈
+CAMERA|Instant Print Camera|Prints in under a minute.|5999|📸
+GAMING|Retro Handheld Console|Pocket-size classic play.|3299|🕹️
+POWER|Surge Protector Strip|Six sockets with a master switch.|799|🔌
+STORAGE|128GB Memory Card|For cameras and drones.|899|💳
+DISPLAY|Digital Photo Frame|Slideshow for family photos.|3999|🖼️`,
+"Mobiles": `AUDIO|Wired Earphones with Mic|Reliable call quality.|349|🎧
+POWER|20000mAh Power Bank|Two full days of top-ups.|1699|🔋
+ACCESSORY|Phone Ring Grip|One-hand comfort.|149|💍
+CASE|Waterproof Phone Pouch|For monsoon commutes.|249|💧
+STYLUS|Capacitive Stylus Pen|Smooth note taking.|599|🖊️
+CARE|Screen Cleaning Kit|Spray and microfibre cloth.|199|🧽`,
+"Laptops": `COOLING|Laptop Cooling Pad|Quiet twin fans.|999|❄️
+STAND|Foldable Aluminium Riser|Raises the screen to eye level.|1199|📐
+AUDIO|USB Desk Microphone|Clear voice for meetings.|2799|🎙️
+NETWORK|Dual-Band Wi-Fi Adapter|Plug-and-play USB.|899|📶
+INPUT|Large Desk Mat|Stitched edges, 800 x 300 mm.|499|🟫
+SECURITY|Laptop Cable Lock|Keyed steel cable.|699|🔒`,
+"Utilities": `HOME|Cotton Storage Baskets (Set of 3)|Foldable shelf bins.|599|🧺
+KITCHEN|Stainless Lunch Box|Three leak-resistant tiers.|749|🍱
+HOME|Extension Cord (5m)|Heavy-duty cable.|449|🪢
+CLEANING|Microfibre Mop Set|With two spare heads.|899|🧹
+GARDEN|Watering Can (2L)|Long narrow spout.|299|🚿
+TOOLS|Digital Measuring Tape|Backlit readout.|1099|📏`,
+"Fashion": `APPAREL|Slim Fit Denim Jeans|Mid-rise stretch denim.|1599|👖
+APPAREL|Linen Casual Shirt|Breathable summer weave.|1199|👔
+FOOTWEAR|Cushioned Flip-Flops|Soft everyday sole.|349|🩴
+ACCESSORY|Leather-Look Wallet|Six card slots.|499|👛
+ACCESSORY|Analog Wrist Watch|Minimal dial.|1799|⌚
+APPAREL|Printed Cotton Scarf|Light and versatile.|449|🧣`,
+"Beauty": `HAIR|Conditioner (200ml)|Smooths and detangles.|299|🧴
+SKIN|Rose Water Mist (100ml)|Refreshing toner.|149|🌹
+NAILS|Nail Care Kit|Clipper, file and buffer.|249|💅
+HAIR|Compact Hair Dryer|Two heat settings.|1099|💨
+SKIN|Clay Face Mask (100g)|Weekly deep cleanse.|349|🏺
+SKIN|Hand Cream (75ml)|Non-greasy.|199|🤲`,
+"Books": `POETRY|Poetry Anthology (Sample)|Placeholder poetry title.|299|📜
+HISTORY|History Companion (Sample)|Placeholder history title.|499|🏛️
+TRAVEL|Travel Journal|Pockets for tickets and maps.|379|🧭
+KIDS|Activity Book (Sample)|Puzzles and colouring.|199|🧩
+STATIONERY|Wooden Book Stand|Adjustable reading angle.|599|📖
+STATIONERY|Page Flags (200 pcs)|Colour-coded notes.|99|🚩`,
+"Furniture": `STORAGE|Wall Shelf Set (3 pcs)|Floating wooden shelves.|899|🪵
+SEATING|Folding Chair|Easy to stack away.|1399|🪑
+STORAGE|Shoe Rack (4 Tier)|Holds about twelve pairs.|1099|👞
+DECOR|Arc Floor Lamp|Warm ambient light.|2499|🛋️
+ENTRY|Coat Hook Rail|Five sturdy hooks.|449|🧥
+DECOR|Woven Floor Rug|Washable cotton.|1599|🧶`,
+"Pantry": `COFFEE|Cold Brew Bags (Pack of 8)|Steep overnight.|399|🧊
+NUTS|Roasted Pistachios (150g)|Salted in shell.|449|🥜
+SWEET|Palm Jaggery (500g)|Unrefined sweetener.|199|🟤
+SPICE|Turmeric Powder (200g)|Deep colour and aroma.|129|🟡
+OIL|Cold-Pressed Groundnut Oil (1L)|Traditional method.|349|🫙
+GRAIN|Foxtail Millet (1kg)|Wholesome staple.|179|🌾`,
+"Care": `ORAL CARE|Dental Floss (50m)|Mint waxed.|129|🦷
+BATH|Bath Salt Jar (250g)|Relaxing soak.|299|🛁
+HAIR|Shampoo Bar|Plastic-free wash.|249|🧼
+SKIN|Reusable Cotton Pads (10)|Washable rounds.|199|⚪
+FEET|Pumice Stone|Gentle exfoliation.|99|🪨
+BATH|Organic Cotton Towel|Large and absorbent.|499|🧖`,
+"Study & Work": `STATIONERY|Gel Pens (Pack of 10)|Smooth 0.5 mm tips.|199|🖋️
+DESK|LED Desk Lamp|Three brightness levels.|899|💡
+FILING|Document Folder Set|Five A4 folders.|249|📁
+STATIONERY|Geometry Box|Compass, protractor and more.|179|📐
+DESK|Desk Whiteboard|With marker and eraser.|449|📋
+DESK|Binder Clips (Assorted)|Tin of forty.|149|🖇️`,
+"Healthy Bites": `SNACK|Roasted Quinoa Puffs (80g)|Light crunch.|149|🍿
+SWEET|Fig and Nut Bites (200g)|No added sugar.|379|🍬
+DRINK|Hibiscus Infusion (20 bags)|Caffeine free.|229|🌺
+SNACK|Banana Chips (150g)|Coconut oil fried.|139|🍌
+SPREAD|Peanut Butter (350g)|Unsweetened.|269|🥜
+SEEDS|Seed Mix (200g)|Flax, chia and sunflower.|259|🌻`
+};
+Object.entries(MORE_ROWS).forEach(([name, block]) => {
+  ZIGZOO_STORE.categories[name].items.push(
+    ...block.split("\n").map((line) => {
+      const [badge, title, desc, price, emoji] = line.split("|");
+      return { badge, title, desc, price: Number(price), img: emojiArt(emoji) };
+    })
+  );
+});
+
+// ============================================================================
+//  TRUE SIZE RANGE - dimensions in millimetres (SAMPLE values: measure yours)
+//  Each outline is drawn in a 100 x 100 box that is stretched to width x height,
+//  so the drawing's edges are exactly the product's real edges.
+// ============================================================================
+const rr = (x, y, w, h, r = 0, ry = r) =>
+  `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + ry}V${y + h - ry}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - ry}V${y + ry}Q${x} ${y} ${x + r} ${y}Z`;
+const oval = (cx, cy, rx, ry) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
+const keys = () => {
+  let d = "";
+  for (let row = 0; row < 5; row++) for (let col = 0; col < 14; col++) d += rr(3 + col * 6.8, 8 + row * 17.2, 5.6, 13, 1, 2);
+  return d;
+};
+
+const TRUE_SIZE = [
+  { key: "laptop14", badge: "LAPTOP", title: "Studio Laptop 14-inch", desc: "Slim 14-inch notebook, shown from above with the lid closed.", price: 89990, w: 312.6, h: 221.2, d: 15.5, flat: true,
+    outline: rr(0, 0, 100, 100, 4, 5.5), details: rr(3, 4, 94, 92, 2, 3) + oval(50, 50, 5, 7) + "M38 0V3H62V0" },
+  { key: "laptop16", badge: "LAPTOP", title: "Studio Laptop 16-inch", desc: "Roomier 16-inch notebook, shown from above with the lid closed.", price: 129990, w: 355.7, h: 248.1, d: 16.8, flat: true,
+    outline: rr(0, 0, 100, 100, 3.5, 5), details: rr(3, 4, 94, 92, 2, 3) + oval(50, 50, 5, 7) + "M38 0V3H62V0" },
+  { key: "backpack", badge: "BAG", title: "Everyday Commute Backpack", desc: "Upright daypack with front organiser pocket.", price: 3499, w: 300, h: 450, d: 150,
+    outline: "M0 32Q0 7 28 6H36Q37 0 50 0T64 6H72Q100 7 100 32V94Q100 100 91 100H9Q0 100 0 94Z", details: rr(13, 56, 74, 36, 7, 5) + "M13 66H87M42 7Q50 3 58 7M8 38Q50 20 92 38" },
+  { key: "aviator", badge: "EYEWEAR", title: "Classic Aviator Sunglasses", desc: "Metal frame aviators, front view.", price: 1999, w: 142, h: 52, d: 150,
+    outline: "M0 6Q22 -6.93 44 8Q50 2 56 8Q78 -6.93 100 6V22L95 24Q93 100 73 100Q57 98 54 28Q50 18 46 28Q43 98 27 100Q7 100 5 24L0 22Z", details: "M9 18Q25 8 43 20Q40 88 27 90Q12 88 9 18ZM91 18Q75 8 57 20Q60 88 73 90Q88 88 91 18ZM44 11H56" },
+  { key: "keyboard", badge: "KEYBOARD", title: "Minimalist 75% Mechanical Keyboard", desc: "Compact wireless board, top view.", price: 4599, w: 322, h: 140, d: 38, flat: true,
+    outline: rr(0, 0, 100, 100, 3, 7), details: keys() },
+  { key: "flask", badge: "FLASK", title: "Insulated Steel Flask 750ml", desc: "Double-wall bottle with screw cap.", price: 1199, w: 73, h: 265, d: 73,
+    outline: "M27 0H73Q77 0 77 3V13Q100 17 100 27V96Q100 100 88 100H12Q0 100 0 96V27Q0 17 23 13V3Q23 0 27 0Z", details: "M23 13H77M0 34H100M0 82H100" },
+  { key: "sleeve", badge: "SLEEVE", title: "Felt Tablet Sleeve 11-inch", desc: "Padded sleeve with accessory pocket.", price: 899, w: 265, h: 195, d: 20, flat: true,
+    outline: rr(0, 0, 100, 100, 6, 8), details: "M0 30Q50 46 100 30" + rr(62, 58, 30, 30, 3, 4) },
+  { key: "headphones", badge: "AUDIO", title: "Over-Ear Studio Headphones", desc: "Closed-back headphones, front view.", price: 6990, w: 170, h: 200, d: 80,
+    outline: "M0 62Q0 0 50 0T100 62V68Q100 70 100 72V90Q100 100 88 100H80Q74 100 74 92V60Q74 52 84 52H90Q86 11 50 11T10 52H16Q26 52 26 60V92Q26 100 20 100H12Q0 100 0 90Z", details: "M8 60V92M92 60V92M30 6Q50 2 70 6" }
+];
+
+function outlineArt(p) {
+  const pad = 6;
+  const k = 100 / Math.max(p.w, p.h);
+  const w = p.w * k, h = p.h * k;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}" fill="none" stroke="#111111" stroke-linejoin="round"><svg width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><path d="${p.outline}" fill="#BAE6FD" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${p.details}" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+TRUE_SIZE.forEach((p) => {
+  p.img = outlineArt(p);
+  p.category = p.badge;
+});
+
+ZIGZOO_STORE.categories["True Size"] = {
+  title: "CHECK IT AT REAL SIZE",
+  desc: "Overlay each product at 1:1 scale using any bank or ID card as your ruler.",
+  items: TRUE_SIZE
+};

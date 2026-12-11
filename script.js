@@ -251,6 +251,7 @@ window.addEventListener("DOMContentLoaded", () => {
             </div>
             <h3 class="catalog-card-title">${item.title}</h3>
             <p class="catalog-card-desc">${item.desc}</p>
+            ${sizeCheck(item)}
             <div class="catalog-card-footer">
               <span class="catalog-price dyn-price" data-base-inr="${item.price}">${formatPrice(item.price)}</span>
               <button type="button" class="catalog-bag-btn">+ BAG</button>
@@ -262,6 +263,15 @@ window.addEventListener("DOMContentLoaded", () => {
 
     updateBookshelfReader(0);
   }
+
+  function sizeCheck(item) {
+    if (!item.w) return "";
+    const cm = (mm) => +(mm / 10).toFixed(2);
+    return `<p class="ts-dims">${item.w} × ${item.h} × ${item.d} mm<br>${cm(item.w)} × ${cm(item.h)} × ${cm(item.d)} cm (W × H × D)</p>
+      <button type="button" class="size-btn" data-ar="${item.key}">📐 Check Real Size (1:1 AR)</button>`;
+  }
+
+  document.addEventListener("ar:add", (e) => addToBag(e.detail, "You"));
 
   renderStoreSections();
 
@@ -439,6 +449,7 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
           <h3 class="catalog-card-title">${item.title}</h3>
           <p class="catalog-card-desc">${item.desc}</p>
+          ${sizeCheck(item)}
           <div class="catalog-card-footer">
             <span class="catalog-price dyn-price" data-base-inr="${item.price}">${formatPrice(item.price)}</span>
             <button type="button" class="catalog-bag-btn">+ BAG</button>
@@ -498,8 +509,10 @@ window.addEventListener("DOMContentLoaded", () => {
         source: "bookshelf",
         index: idx
       })),
-      ...Object.values(ESSENTIAL_SECTIONS).flatMap((section) => section.items)
     ];
+    Object.values(ZIGZOO_STORE.categories).flatMap((section) => section.items).forEach((item) => {
+      if (!allItems.some((other) => other.title === item.title)) allItems.push(item);
+    });
 
     const matches = allItems.filter(
       (item) =>
@@ -525,6 +538,7 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
           <h3 class="catalog-card-title">${item.title}</h3>
           <p class="catalog-card-desc">${item.desc}</p>
+          ${sizeCheck(item)}
           <div class="catalog-card-footer">
             <span class="catalog-price dyn-price" data-base-inr="${item.price}">${formatPrice(item.price)}</span>
             <button type="button" class="catalog-bag-btn search-add-btn" data-search-idx="${i}">+ BAG</button>
@@ -1417,6 +1431,12 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", (e) => {
+    const sizeBtn = e.target.closest("[data-ar]");
+    if (sizeBtn) {
+      window.openSizeCheck(sizeBtn.dataset.ar);
+      return;
+    }
+
     const addBtn = e.target.closest(".hero-add-btn, .bag-btn, .catalog-bag-btn, .card-btn, .winter-add-btn, #addSingleBookBtn");
     if (addBtn) {
       const prod = getProductFromElement(addBtn);
@@ -1525,6 +1545,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function updateAllStorePrices(currencyCode) {
     activeCurrency = currencyCode;
+    currencyBtns.forEach((b) => b.classList.toggle("active", b.dataset.currency === currencyCode));
+    document.querySelectorAll("[data-ts-currency]").forEach((b) => b.classList.toggle("active", b.dataset.tsCurrency === currencyCode));
     document.querySelectorAll("[data-base-inr]").forEach((el) => {
       const base = Number(el.dataset.baseInr) || 0;
       el.textContent = formatPrice(base, currencyCode);
@@ -1561,6 +1583,13 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   applyProfileUI(savedProfile);
+
+  document.querySelectorAll("[data-ts-currency]").forEach((btn) => btn.addEventListener("click", () => {
+    const currency = btn.dataset.tsCurrency;
+    updateAllStorePrices(currency);
+    savedProfile.currency = currency;
+    store("zigzoo-profile", JSON.stringify({ ...loadJSON("zigzoo-profile", {}), currency }));
+  }));
 
   function openProfileDrawer() {
     if (!profileBackdrop) return;
@@ -1646,7 +1675,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ".winter-banner",
     ".catalog-header", ".catalog-card",
     ".bookshelf-header", ".shelf-card", ".book-detail-card",
-    ".category-banner-card", ".footer-container"
+    ".category-banner-card", ".footer-container", ".ts-head"
   ].join(",");
 
   const DISTANCE = 50;  // pixels the element travels upwards
@@ -1675,9 +1704,580 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  watch(document);
+  setTimeout(() => watch(document), 3000);
 
   // Category and search results are rebuilt on demand, so watch the new cards too.
   const grid = document.getElementById("categoryProductsGrid");
   if (grid) new MutationObserver(() => watch(grid)).observe(grid, { childList: true });
+});
+
+// ============================================================================
+//  TRUE-SIZE AR OVERLAY (ISO/IEC 7810 ID-1 card calibration)
+//  ppm = CSS pixels per millimetre on the stage.
+// ============================================================================
+window.addEventListener("DOMContentLoaded", () => {
+  const CARD = { w: 85.6, h: 53.98 };
+  const REFS = [
+    { key: "phone", title: "iPhone 16 Pro", w: 71.5, h: 149.6, d: 8.25, color: "#FDB813",
+      outline: rr(0, 0, 100, 100, 16, 7.6), details: rr(4, 2, 92, 96, 12, 6) + rr(36, 3.5, 28, 4.5, 8, 2.2) },
+    { key: "a4", title: "A4 Notebook", w: 210, h: 297, d: 12, color: "#FFFFFF",
+      outline: rr(0, 0, 100, 100, 2, 1.4), details: "M9 0V100M18 20H90M18 30H90M18 40H90" },
+    { key: "can", title: "330ml Soda Can", w: 66, h: 115, d: 66, color: "#E0533C",
+      outline: "M12 0H88L100 9V92L88 100H12L0 92V9Z", details: "M0 9H100M0 92H100" },
+    { key: "passport", title: "Passport", w: 88, h: 125, d: 5, color: "#A7F3D0",
+      outline: rr(0, 0, 100, 100, 5, 3.5), details: oval(50, 44, 20, 14) + "M26 70H74M34 78H66" }
+  ];
+  const CONTAINERS = [
+    { name: "15 L daypack (inside ≈ 270 × 420 × 130 mm)", size: [270, 420, 130] },
+    { name: "Cabin suitcase (inside ≈ 330 × 520 × 200 mm)", size: [330, 520, 200] },
+    { name: "Shoulder tote (inside ≈ 380 × 320 × 120 mm)", size: [380, 320, 120] },
+    { name: "Compact desk (900 × 500 mm top)", desk: [900, 500] }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const modal = $("arModal"), stage = $("arStage"), video = $("arVideo"), canvas = $("arCanvas");
+  const ctx = canvas.getContext("2d");
+  const slider = $("arSlider");
+
+  const state = {
+    mode: "screen", step: 2, ppm: 0, demo: false, product: TRUE_SIZE[0], unit: "cm",
+    side: false, grid: true, items: [], selected: null,
+    card: { long: 320, vertical: false, x: 0, y: 0 }
+  };
+  let stream = null, cameraRequest = 0, facing = "environment", videoScale = 0, drag = null, frame = 0, opener = null;
+  let size = { w: 0, h: 0 }, dpr = window.devicePixelRatio || 1;
+
+  const read = () => { try { return JSON.parse(localStorage.getItem("zigzoo-screen-ppm")); } catch (_) { return null; } };
+  const save = (value) => { try { localStorage.setItem("zigzoo-screen-ppm", JSON.stringify(value)); } catch (_) {} };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  function format(mm) {
+    if (state.unit === "mm") return `${+mm.toFixed(1)} mm`;
+    if (state.unit === "in") return `${(mm / 25.4).toFixed(2)} in`;
+    return `${+(mm / 10).toFixed(2)} cm`;
+  }
+
+  function note(text) {
+    $("arNote").textContent = text || "";
+    $("arNote").hidden = !text;
+  }
+
+  // ---------- items on the stage ----------
+  function productItem() {
+    const p = state.product;
+    return state.side
+      ? { key: "product", title: `${p.title} (side)`, w: p.d, h: p.h, color: "#BAE6FD", outline: rr(0, 0, 100, 100, 8, 3), details: "" }
+      : { key: "product", title: p.title, w: p.w, h: p.h, color: "#BAE6FD", outline: p.outline, details: p.details };
+  }
+  const boxOf = (item) => {
+    const turned = item.turns % 2 === 1;
+    return { w: (turned ? item.h : item.w) * state.ppm, h: (turned ? item.w : item.h) * state.ppm };
+  };
+
+  // Lay items out left to right, centred; anything too wide simply overlaps.
+  function arrange() {
+    const gap = 56;
+    const total = state.items.reduce((s, i) => s + boxOf(i).w + gap, -gap);
+    let x = Math.max(16, (size.w - total) / 2);
+    state.items.forEach((item) => {
+      const b = boxOf(item);
+      item.x = clamp(x + b.w / 2, Math.min(size.w / 2, b.w / 2 + 16), Math.max(size.w / 2, size.w - b.w / 2 - 50));
+      item.y = size.h / 2;
+      x += b.w + gap;
+    });
+    draw();
+  }
+
+  function setProduct(p) {
+    state.product = p;
+    $("arProduct").value = p.key;
+    const index = state.items.findIndex((i) => i.key === "product");
+    const old = state.items[index];
+    const next = { ...productItem(), turns: 0, x: old ? old.x : size.w / 2, y: old ? old.y : size.h / 2 };
+    if (old) state.items[index] = next; else state.items.unshift(next);
+    state.selected = next;
+    updateInfo();
+  }
+
+  function updateInfo() {
+    const p = state.product;
+    $("arDims").textContent = `W ${format(p.w)} × H ${format(p.h)} × D ${format(p.d)}`;
+    checkFit();
+    if (state.step === 3) {
+      const b = boxOf(state.items.find((i) => i.key === "product"));
+      note(b.w > size.w || b.h > size.h
+        ? "This item is larger than your view at true size. Drag to see the rest" + (state.mode === "camera" ? ", or step back and recalibrate." : ".")
+        : "");
+    }
+    draw();
+  }
+
+  function checkFit() {
+    const p = state.product, c = CONTAINERS[$("arContainer").value || 0];
+    let fits, text;
+    if (c.desk) {
+      const foot = p.flat ? [p.w, p.h] : [p.w, p.d];
+      const spare = [c.desk[0] - Math.max(...foot), c.desk[1] - Math.min(...foot)];
+      fits = spare.every((v) => v >= 0);
+      text = fits
+        ? `Fits on the desk, leaving ${format(spare[0])} of width and ${format(spare[1])} of depth.`
+        : "Too big for this desk top.";
+    } else {
+      // Compare largest with largest side: any straight (not diagonal) orientation.
+      const item = [p.w, p.h, p.d].sort((a, b) => b - a), room = [...c.size].sort((a, b) => b - a);
+      const spare = room.map((v, i) => v - item[i]);
+      fits = spare.every((v) => v >= 0);
+      text = fits
+        ? `Fits inside. Tightest clearance: ${format(Math.min(...spare))}.`
+        : `Does not fit: ${format(-Math.min(...spare))} too big on one side.`;
+    }
+    $("arVerdict").textContent = (fits ? "✅ " : "❌ ") + text;
+    $("arVerdict").classList.toggle("no", !fits);
+  }
+
+  // ---------- drawing ----------
+  const draw = () => { if (!frame) frame = requestAnimationFrame(render); };
+
+  function shape(d, w, h) {
+    const path = new Path2D();
+    path.addPath(new Path2D(d), new DOMMatrix([w / 100, 0, 0, h / 100, -w / 2, -h / 2]));
+    return path;
+  }
+
+  function label(text, x, y, bg = "#111111", fg = "#FFFFFF") {
+    ctx.font = "700 11px 'JetBrains Mono', monospace";
+    const w = ctx.measureText(text).width + 12;
+    x = clamp(x, w / 2 + 2, size.w - w / 2 - 2);
+    y = clamp(y, 12, size.h - 12);
+    ctx.fillStyle = bg;
+    ctx.fillRect(x - w / 2, y - 10, w, 20);
+    ctx.fillStyle = fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+
+  function line(x1, y1, x2, y2) {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+
+  function drawGrid() {
+    const minor = 10 * state.ppm >= 6;
+    ctx.lineWidth = 1;
+    for (let mm = 0; mm * state.ppm <= Math.max(size.w, size.h); mm += minor ? 10 : 50) {
+      const p = Math.round(mm * state.ppm) + 0.5;
+      ctx.strokeStyle = mm % 50 === 0 ? "rgba(224,83,60,.45)" : "rgba(120,120,120,.28)";
+      line(p, 0, p, size.h);
+      line(0, p, size.w, p);
+      if (mm && mm % 50 === 0) {
+        if (p < size.w) label(`${mm / 10}`, p, 10, "#FDB813", "#111111");
+        if (p < size.h) label(`${mm / 10}`, 14, p, "#FDB813", "#111111");
+      }
+    }
+    label("cm", 14, 10, "#111111");
+  }
+
+  function drawItem(item) {
+    const w = item.w * state.ppm, h = item.h * state.ppm;
+    ctx.save();
+    ctx.translate(item.x, item.y);
+    ctx.rotate(item.turns * Math.PI / 2);
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = item.color;
+    const outline = shape(item.outline, w, h);
+    ctx.fill(outline);
+    ctx.globalAlpha = 1;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 4; ctx.stroke(outline); // halo for dark video
+    ctx.strokeStyle = "#111111"; ctx.lineWidth = 2; ctx.stroke(outline);
+    ctx.lineWidth = 1; ctx.stroke(shape(item.details || "M0 0", w, h));
+    ctx.restore();
+
+    const b = boxOf(item), left = item.x - b.w / 2, top = item.y - b.h / 2;
+    const selected = item === state.selected;
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = selected ? 2 : 1;
+    ctx.strokeStyle = selected ? "#E0533C" : "rgba(90,90,90,.8)";
+    ctx.strokeRect(left, top, b.w, b.h);
+    ctx.restore();
+    label(item.title, item.x, top - 14, "#FAF7EE", "#111111");
+
+    if (!selected && item.key !== "product") return;
+    const turned = item.turns % 2 === 1;
+    const across = turned ? item.h : item.w, down = turned ? item.w : item.h;
+    const yy = top + b.h + 18, xx = left + b.w + 18;
+    ctx.strokeStyle = "#E0533C"; ctx.lineWidth = 2;
+    line(left, yy, left + b.w, yy); line(left, yy - 6, left, yy + 6); line(left + b.w, yy - 6, left + b.w, yy + 6);
+    line(xx, top, xx, top + b.h); line(xx - 6, top, xx + 6, top); line(xx - 6, top + b.h, xx + 6, top + b.h);
+    label(format(across), item.x, yy);
+    label(format(down), xx, item.y);
+  }
+
+  function cardBox() {
+    const c = state.card, short = c.long * CARD.h / CARD.w;
+    return c.vertical ? { w: short, h: c.long } : { w: c.long, h: short };
+  }
+
+  function drawCard() {
+    const b = cardBox(), x = state.card.x - b.w / 2, y = state.card.y - b.h / 2, r = state.card.long * 3.18 / CARD.w;
+    ctx.fillStyle = "rgba(17,17,17,.45)";
+    ctx.beginPath(); ctx.rect(0, 0, size.w, size.h); ctx.roundRect(x, y, b.w, b.h, r); ctx.fill("evenodd");
+    ctx.beginPath(); ctx.roundRect(x, y, b.w, b.h, r);
+    ctx.strokeStyle = "#FDB813"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#FDB813";
+    ctx.beginPath(); ctx.arc(x + b.w, y + b.h, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#111111"; ctx.stroke();
+    label("85.60 × 53.98 mm", state.card.x, y - 16, "#FDB813", "#111111");
+  }
+
+  function render() {
+    frame = 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size.w, size.h);
+    if (state.step === 2) return drawCard();
+    if (state.grid) drawGrid();
+    state.items.forEach(drawItem);
+  }
+
+  // ---------- calibration ----------
+  function sliderLimits() {
+    const room = state.card.vertical ? size.h - 40 : size.w - 30;
+    const other = (state.card.vertical ? size.w - 30 : size.h - 40) * CARD.w / CARD.h;
+    slider.max = Math.max(60, Math.floor(Math.min(room, other, 900)));
+    setCard(state.card.long);
+  }
+  function setCard(value) {
+    state.card.long = clamp(value, 40, Number(slider.max));
+    slider.value = state.card.long;
+    draw();
+  }
+
+  function setStep(step) {
+    state.step = step;
+    $("arCalibrate").hidden = step !== 2;
+    $("arCompare").hidden = step !== 3;
+    modal.querySelectorAll(".ar-steps li").forEach((li) => li.classList.toggle("on", Number(li.dataset.step) <= step));
+    if (step === 2) {
+      $("arScaleBadge").textContent = "NOT CALIBRATED";
+      $("arScaleBadge").className = "ar-badge";
+      state.card.x = size.w / 2; state.card.y = size.h / 2;
+      sliderLimits();
+    }
+  }
+
+  function showScale() {
+    const badge = $("arScaleBadge");
+    const detail = `${state.ppm.toFixed(2)} px/mm · ${Math.round(state.ppm * 25.4)} px/in`;
+    badge.textContent = state.demo ? "DEMO SCALE · NOT TRUE SIZE" : state.mode === "camera" ? `1:1 AT CARD DISTANCE · ${detail}` : `1:1 ON SCREEN · ${detail}`;
+    badge.className = "ar-badge " + (state.demo ? "demo" : "ok");
+  }
+
+  function startCompare() {
+    setStep(3);
+    showScale();
+    state.items.forEach((i) => (i.turns = 0));
+    setProduct(state.product);
+    arrange();
+  }
+
+  function stopCamera() {
+    cameraRequest++; // anything still waiting for permission is now stale
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+    stream = null;
+    video.srcObject = null;
+    videoScale = 0;
+    $("arFlip").hidden = true;
+  }
+
+  async function startCamera() {
+    stopCamera();
+    const request = cameraRequest;
+    if (!navigator.mediaDevices?.getUserMedia) {
+      note("Camera needs HTTPS or localhost in a supported browser. Use Screen ruler or Demo preset instead.");
+      return;
+    }
+    note("Waiting for camera permission…");
+    try {
+      const media = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      if (request !== cameraRequest) return media.getTracks().forEach((t) => t.stop());
+      stream = media;
+      video.srcObject = media;
+      video.classList.toggle("mirror", media.getVideoTracks()[0].getSettings?.().facingMode === "user");
+      await video.play().catch(() => {});
+      $("arFlip").hidden = false;
+      note("");
+    } catch (err) {
+      if (request !== cameraRequest) return;
+      note({
+        NotAllowedError: "Camera permission was blocked. Allow it in the address bar, or use Screen ruler.",
+        NotFoundError: "No camera found. Use Screen ruler or Demo preset.",
+        NotReadableError: "The camera is busy in another app. Close it and tap Camera again."
+      }[err.name] || "Could not start the camera. Use Screen ruler or Demo preset.");
+    }
+  }
+
+  const HELP = {
+    camera: ["Hold any bank or ID card flat, facing the camera, where you want to compare things.", "Drag the yellow dot (or use the slider) until the outline matches the card's edges.", "Lock it. Keep other objects at that same distance and don't move the camera."],
+    screen: ["Set browser zoom to 100%.", "Lay a real bank or ID card flat on this screen.", "Drag the yellow dot or slider until the outline matches the card exactly, then lock."]
+  };
+
+  function setMode(mode) {
+    state.mode = mode === "camera" ? "camera" : "screen";
+    state.demo = mode === "demo";
+    modal.querySelectorAll(".ar-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+    stage.classList.toggle("camera", mode === "camera");
+    note("");
+    if (mode !== "camera") stopCamera();
+    if (state.demo) {
+      // A simulated scale that keeps the product and a phone comfortably in view.
+      const p = state.product;
+      state.ppm = clamp(Math.min((size.w - 150) / (p.w + 200), (size.h - 100) / Math.max(p.h, 150)), 0.35, 96 / 25.4);
+      if (!state.items.some((i) => i.key === "phone")) toggleRef("phone", true);
+      startCompare();
+      return;
+    }
+    $("arHelp").replaceChildren(...HELP[state.mode].map((text) => Object.assign(document.createElement("li"), { textContent: text })));
+    const saved = mode === "screen" && read();
+    state.card.vertical = size.w < 380;
+    state.card.long = saved?.ppm ? saved.ppm * (saved.dpr / dpr) * CARD.w : Math.min(320, size.w * 0.7);
+    setStep(2);
+    if (mode === "camera") startCamera();
+  }
+
+  function toggleRef(key, on) {
+    const button = $("arRefs").querySelector(`[data-ref="${key}"]`);
+    const index = state.items.findIndex((i) => i.key === key);
+    const show = on ?? index < 0;
+    if (show && index < 0) state.items.push({ ...REFS.find((r) => r.key === key), turns: 0, x: size.w / 2, y: size.h / 2 });
+    if (!show && index >= 0) {
+      if (state.items[index] === state.selected) state.selected = state.items[0];
+      state.items.splice(index, 1);
+    }
+    button.classList.toggle("active", show);
+    button.setAttribute("aria-pressed", show);
+  }
+
+  // ---------- pointer and keyboard ----------
+  const point = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+  canvas.addEventListener("pointerdown", (e) => {
+    const p = point(e);
+    if (state.step === 2) {
+      const b = cardBox();
+      const resize = Math.hypot(p.x - (state.card.x + b.w / 2), p.y - (state.card.y + b.h / 2)) < 28;
+      if (resize) drag = { resize: true };
+      else if (Math.abs(p.x - state.card.x) <= b.w / 2 && Math.abs(p.y - state.card.y) <= b.h / 2) drag = { target: state.card, dx: p.x - state.card.x, dy: p.y - state.card.y };
+    } else {
+      const hit = [...state.items].reverse().find((i) => { const b = boxOf(i); return Math.abs(p.x - i.x) <= b.w / 2 && Math.abs(p.y - i.y) <= b.h / 2; });
+      if (!hit) return;
+      state.items.push(...state.items.splice(state.items.indexOf(hit), 1)); // bring to front
+      state.selected = hit;
+      drag = { target: hit, dx: p.x - hit.x, dy: p.y - hit.y };
+      draw();
+    }
+    if (drag) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const p = point(e);
+    if (drag.resize) {
+      // Grow from the centre so the card stays where the user put it.
+      const long = state.card.vertical ? Math.abs(p.y - state.card.y) : Math.abs(p.x - state.card.x);
+      return setCard(long * 2);
+    }
+    drag.target.x = clamp(p.x - drag.dx, 0, size.w);
+    drag.target.y = clamp(p.y - drag.dy, 0, size.h);
+    draw();
+  });
+  ["pointerup", "pointercancel"].forEach((t) => canvas.addEventListener(t, () => (drag = null)));
+
+  function rotateSelected() {
+    const item = state.selected;
+    if (!item) return;
+    item.turns = (item.turns + 1) % 4;
+    draw();
+  }
+
+  canvas.addEventListener("keydown", (e) => {
+    const target = state.step === 3 ? state.selected : state.card;
+    const step = e.shiftKey ? 20 : 4;
+    const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (move && target) {
+      target.x = clamp(target.x + move[0], 0, size.w);
+      target.y = clamp(target.y + move[1], 0, size.h);
+      e.preventDefault();
+      draw();
+    } else if (e.key.toLowerCase() === "r" && state.step === 3) rotateSelected();
+  });
+
+  // ---------- resizing ----------
+  function resize() {
+    if (modal.hidden) return;
+    const old = size;
+    size = { w: stage.clientWidth, h: stage.clientHeight };
+    const nextDpr = window.devicePixelRatio || 1;
+    // Browser zoom changes how big a CSS pixel physically is.
+    if (nextDpr !== dpr && state.mode === "screen") {
+      state.ppm *= dpr / nextDpr;
+      state.card.long *= dpr / nextDpr;
+    }
+    dpr = nextDpr;
+    canvas.width = Math.round(size.w * dpr);
+    canvas.height = Math.round(size.h * dpr);
+    // The video is cropped to fill the stage, so its zoom changes with the stage.
+    if (video.videoWidth) {
+      const scale = Math.max(size.w / video.videoWidth, size.h / video.videoHeight);
+      if (videoScale && scale !== videoScale) {
+        state.ppm *= scale / videoScale;
+        state.card.long *= scale / videoScale;
+      }
+      videoScale = scale;
+    }
+    if (old.w) {
+      [...state.items, state.card].forEach((i) => { i.x += (size.w - old.w) / 2; i.y += (size.h - old.h) / 2; });
+    }
+    if (state.step === 2) sliderLimits();
+    else if (state.ppm) showScale();
+    draw();
+  }
+  new ResizeObserver(resize).observe(stage);
+  window.addEventListener("resize", resize);
+  video.addEventListener("loadedmetadata", resize);
+
+  // ---------- open / close ----------
+  function open(key) {
+    opener = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("ar-open");
+    size = { w: 0, h: 0 };
+    state.items = [];
+    $("arRefs").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    state.product = TRUE_SIZE.find((p) => p.key === key) || TRUE_SIZE[0];
+    $("arProduct").value = state.product.key;
+    resize();
+    setMode("screen");
+    $("arClose").focus();
+  }
+  function close() {
+    stopCamera();
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    document.documentElement.classList.remove("ar-open");
+    opener?.focus?.();
+  }
+  window.openSizeCheck = open;
+
+  TRUE_SIZE.forEach((p) => $("arProduct").add(new Option(p.title, p.key)));
+  CONTAINERS.forEach((c, i) => $("arContainer").add(new Option(c.name, i)));
+  REFS.forEach((r) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", className: "ar-chip", textContent: r.title });
+    b.dataset.ref = r.key;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      toggleRef(r.key);
+      state.selected = state.items.find((i) => i.key === r.key) || state.items[0];
+      arrange();
+    });
+    $("arRefs").append(b);
+  });
+
+  modal.querySelectorAll(".ar-tabs button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  slider.addEventListener("input", () => setCard(Number(slider.value)));
+  $("arMinus").addEventListener("click", () => setCard(state.card.long - 0.5));
+  $("arPlus").addEventListener("click", () => setCard(state.card.long + 0.5));
+  $("arCardRotate").addEventListener("click", () => { state.card.vertical = !state.card.vertical; sliderLimits(); });
+  $("arFlip").addEventListener("click", () => { facing = facing === "environment" ? "user" : "environment"; startCamera(); });
+  $("arLock").addEventListener("click", () => {
+    if (state.mode === "camera" && !video.videoWidth) return note("The camera isn't running yet. Allow access, or choose Screen ruler.");
+    state.ppm = state.card.long / CARD.w;
+    if (state.mode === "screen") save({ ppm: state.ppm, dpr });
+    startCompare();
+  });
+  $("arRecal").addEventListener("click", () => setMode(state.mode));
+  $("arProduct").addEventListener("change", (e) => setProduct(TRUE_SIZE.find((p) => p.key === e.target.value)));
+  $("arContainer").addEventListener("change", checkFit);
+  modal.querySelectorAll("[data-unit]").forEach((b) => b.addEventListener("click", () => {
+    state.unit = b.dataset.unit;
+    modal.querySelectorAll("[data-unit]").forEach((x) => x.classList.toggle("active", x === b));
+    updateInfo();
+  }));
+  modal.querySelector('[data-unit="cm"]').classList.add("active");
+  $("arGrid").classList.add("active");
+  $("arGrid").addEventListener("click", () => { state.grid = !state.grid; $("arGrid").classList.toggle("active", state.grid); draw(); });
+  $("arSide").addEventListener("click", () => { state.side = !state.side; $("arSide").classList.toggle("active", state.side); setProduct(state.product); });
+  $("arRotate").addEventListener("click", rotateSelected);
+  $("arCentre").addEventListener("click", () => { state.items.forEach((i) => (i.turns = 0)); arrange(); });
+  $("arAdd").addEventListener("click", () => {
+    modal.dispatchEvent(new CustomEvent("ar:add", { bubbles: true, detail: state.product }));
+    $("arAdd").textContent = "ADDED ✓";
+    setTimeout(() => ($("arAdd").textContent = "+ ADD TO BAG"), 900);
+  });
+  $("arClose").addEventListener("click", close);
+
+  // Escape closes; Tab stays inside the dialog.
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); return close(); }
+    if (e.key !== "Tab") return;
+    const list = [...modal.querySelectorAll("button, select, input, canvas")].filter((el) => el.offsetParent);
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // Release the camera while the tab is hidden.
+  document.addEventListener("visibilitychange", () => {
+    if (modal.hidden || state.mode !== "camera") return;
+    if (document.hidden) stopCamera(); else startCamera().then(resize);
+  });
+});
+
+// ============================================================================
+//  LOADING SCREEN, OFFLINE POPUP, MISSING-MEDIA FALLBACKS
+// ============================================================================
+window.addEventListener("DOMContentLoaded", () => {
+  // The loader hides itself with CSS after 3s; this just removes it afterwards.
+  setTimeout(() => {
+    document.getElementById("loader")?.remove();
+    document.documentElement.classList.remove("loading");
+  }, 3400);
+
+  const pop = document.getElementById("offlinePop");
+  const toast = document.getElementById("onlineToast");
+  const status = document.getElementById("offlineStatus");
+  let wasOffline = false, toastTimer;
+
+  function update() {
+    if (!navigator.onLine) {
+      wasOffline = true;
+      toast.hidden = true;
+      status.textContent = "Waiting for a connection…";
+      if (!pop.open) pop.showModal();
+    } else if (wasOffline) {
+      wasOffline = false;
+      pop.close();
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => (toast.hidden = true), 2800);
+    }
+  }
+  window.addEventListener("online", update);
+  window.addEventListener("offline", update);
+  document.getElementById("offlineRetry").addEventListener("click", () => {
+    if (navigator.onLine) update();
+    else status.textContent = "Still offline. Check your Wi-Fi or mobile data.";
+  });
+  document.getElementById("offlineDismiss").addEventListener("click", () => pop.close());
+  update();
+
+  // Friendly stand-ins when image-1.png or hero-video.mp4 aren't next to the page.
+  const heroImg = document.querySelector(".hero-product-img");
+  const standIn = () => { heroImg.removeEventListener("error", standIn); heroImg.src = emojiArt("📱"); };
+  if (heroImg.complete && !heroImg.naturalWidth) standIn();
+  else heroImg.addEventListener("error", standIn);
+
+  const video = document.getElementById("scrollVideo");
+  const fallback = () => video.parentElement.classList.add("no-video");
+  video.addEventListener("error", fallback);
+  if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fallback();
 });

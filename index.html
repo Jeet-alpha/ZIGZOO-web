@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="loading">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; media-src 'self'; connect-src https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -13,6 +13,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="body">
+  <div class="loader" id="loader" role="status" aria-label="Loading ZIGZOO">
+    <div class="loader-logo">Z</div>
+    <strong>ZIGZOO</strong>
+    <div class="loader-track"><div class="loader-fill"></div></div>
+    <div class="loader-msg" aria-hidden="true"><span>STOCKING THE SHELVES…</span><span>CALIBRATING THE RULERS…</span><span>OPENING THE STORE ✓</span></div>
+  </div>
 
   <!-- =====================================================
        STICKY NAVBAR + CATEGORIES BAR
@@ -70,6 +76,7 @@
       <button type="button" class="cat-btn" data-category="Beauty">Beauty</button>
       <button type="button" class="cat-btn" data-category="Books">Books</button>
       <button type="button" class="cat-btn" data-category="Furniture">Furniture</button>
+      <button type="button" class="cat-btn" data-category="True Size">📐 True Size</button>
     </div>
   </div>
 
@@ -903,7 +910,7 @@
           <div class="currency-row">
             <div class="currency-copy">
               <h4 class="option-card-title">Store Currency</h4>
-              <span class="currency-rate-sub">LIVE: $1 = ₹93.15 &bull; €1 = ₹100.58</span>
+              <span class="currency-rate-sub">FIXED DEMO RATE: $1 = ₹93.15 &bull; €1 = ₹100.58</span>
             </div>
 
             <div class="currency-btn-group" id="currencyBtnGroup">
@@ -952,6 +959,78 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <!-- PeerJS for zero-backend WebRTC co-shopping -->
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
+  <div class="ar" id="arModal" hidden role="dialog" aria-modal="true" aria-labelledby="arTitle">
+    <div class="ar-top">
+      <div><span class="ar-pill">TRUE_SIZE // 1:1</span><h2 id="arTitle">Real Size Check</h2></div>
+      <span class="ar-badge" id="arScaleBadge" role="status">NOT CALIBRATED</span>
+      <button type="button" class="ar-btn" id="arClose" aria-label="Close size check">&#10005;</button>
+    </div>
+    <div class="ar-main">
+      <div class="ar-stage" id="arStage">
+        <video id="arVideo" playsinline muted autoplay></video>
+        <canvas id="arCanvas" tabindex="0" aria-label="Size overlay. Drag items, use arrow keys to move the selected item and R to rotate it."></canvas>
+        <div class="ar-note" id="arNote" role="status" hidden></div>
+      </div>
+      <aside class="ar-panel">
+        <ol class="ar-steps"><li data-step="1">Choose</li><li data-step="2">Calibrate</li><li data-step="3">Compare</li></ol>
+        <div class="ar-tabs">
+          <button type="button" data-mode="camera">&#128247; Camera</button>
+          <button type="button" data-mode="screen">&#128207; Screen ruler</button>
+          <button type="button" data-mode="demo">&#9889; Demo preset</button>
+        </div>
+
+        <section id="arCalibrate">
+          <ol class="ar-help" id="arHelp"></ol>
+          <label for="arSlider">Match the outline to your card</label>
+          <div class="ar-row">
+            <button type="button" class="ar-btn" id="arMinus" aria-label="Smaller">&minus;</button>
+            <input type="range" id="arSlider" min="40" max="600" step="0.5">
+            <button type="button" class="ar-btn" id="arPlus" aria-label="Larger">+</button>
+          </div>
+          <div class="ar-row">
+            <button type="button" class="ar-btn" id="arCardRotate">&#8635; Turn card</button>
+            <button type="button" class="ar-btn" id="arFlip" hidden>Switch camera</button>
+          </div>
+          <button type="button" class="ar-primary" id="arLock">LOCK CALIBRATION &#10003;</button>
+        </section>
+
+        <section id="arCompare" hidden>
+          <label for="arProduct">Product</label>
+          <select id="arProduct"></select>
+          <p class="ar-dims" id="arDims"></p>
+          <div class="ar-row" role="group" aria-label="Units">
+            <button type="button" class="ar-chip" data-unit="mm">mm</button>
+            <button type="button" class="ar-chip" data-unit="cm">cm</button>
+            <button type="button" class="ar-chip" data-unit="in">inches</button>
+            <button type="button" class="ar-chip" id="arSide">Side view</button>
+            <button type="button" class="ar-chip" id="arGrid">Grid</button>
+          </div>
+          <label>Compare with (true scale)</label>
+          <div class="ar-row" id="arRefs"></div>
+          <div class="ar-row">
+            <button type="button" class="ar-btn" id="arRotate">&#8635; Rotate 90&deg;</button>
+            <button type="button" class="ar-btn" id="arCentre">Re-arrange</button>
+          </div>
+          <label for="arContainer">Does it fit?</label>
+          <select id="arContainer"></select>
+          <p class="ar-verdict" id="arVerdict" role="status"></p>
+          <div class="ar-row">
+            <button type="button" class="ar-primary" id="arAdd">+ ADD TO BAG</button>
+            <button type="button" class="ar-btn" id="arRecal">Recalibrate</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog class="offline-pop" id="offlinePop" aria-labelledby="offlineTitle">
+    <div class="offline-icon">📡</div>
+    <h2 id="offlineTitle">You're offline</h2>
+    <p>Your bag is saved on this device. Live co-shopping needs a connection.</p>
+    <p id="offlineStatus" role="status">Waiting for a connection…</p>
+    <button type="button" id="offlineRetry">TRY AGAIN</button>
+    <button type="button" id="offlineDismiss">CONTINUE OFFLINE</button>
+  </dialog>
+  <div class="online-toast" id="onlineToast" role="status" hidden>✓ BACK ONLINE</div>
   <script src="store-data.js"></script>
   <script src="script.js"></script>
 </body>
