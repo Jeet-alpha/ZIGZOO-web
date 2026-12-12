@@ -698,9 +698,9 @@ body {
 }
 
 /* =========================================
-   ZIGGY TERMINAL BANNER
+   ZORI TERMINAL BANNER
    ========================================= */
-.ziggy-banner {
+.zori-banner {
   max-width: 1450px;
   margin: 60px auto 0;
   background-color: #141414;
@@ -716,18 +716,18 @@ body {
   font-family: 'Space Grotesk', sans-serif;
 }
 
-.ziggy-avatar i {
+.zori-avatar i {
   color: #00cd00;
   font-size: 30px;
 }
 
-.ziggy-left {
+.zori-left {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.ziggy-avatar {
+.zori-avatar {
   width: 64px;
   height: 64px;
   background-color: #B4F0D6;
@@ -738,7 +738,7 @@ body {
   flex-shrink: 0;
 }
 
-.ziggy-status {
+.zori-status {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -770,12 +770,12 @@ body {
   display: inline-block;
 }
 
-.ziggy-content h2 {
+.zori-content h2 {
   margin: 0 0 6px;
   font-size: 24px;
 }
 
-.ziggy-content p {
+.zori-content p {
   margin: 0;
   font-size: 14px;
   color: #A0A0A0;
@@ -3452,9 +3452,9 @@ body {
 }
 
 /* =========================================
-   ZIGGY AI & MEMBER PROFILE DRAWER
+   ZORI AI & MEMBER PROFILE DRAWER
    ========================================= */
-.ziggy-backdrop {
+.zori-backdrop {
   position: fixed;
   inset: 0;
   z-index: 10001;
@@ -3465,7 +3465,7 @@ body {
   padding: 20px;
 }
 
-.ziggy-window {
+.zori-window {
   width: 100%;
   max-width: 660px;
   background-color: #FAF7EE;
@@ -3475,18 +3475,18 @@ body {
   padding: 26px 28px 28px;
 }
 
-.ziggy-win-header { display: flex; justify-content: space-between; align-items: center; }
-.ziggy-win-left { display: flex; align-items: center; gap: 16px; }
-.ziggy-bot-tile {
+.zori-win-header { display: flex; justify-content: space-between; align-items: center; }
+.zori-win-left { display: flex; align-items: center; gap: 16px; }
+.zori-bot-tile {
   width: 56px; height: 56px; background-color: #A7F3D0; border: 2px solid #111111;
   border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px;
 }
-.ziggy-exe-title { margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; }
-.ziggy-ready-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #15803D; }
-.ziggy-close-btn { width: 44px; height: 44px; background: #FFF; border: 2px solid #111; border-radius: 13px; cursor: pointer; }
-.ziggy-solid-divider { width: 100%; height: 2px; background-color: #111111; margin: 20px 0; }
-.ziggy-chat-feed { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-.ziggy-msg { padding: 14px 18px; border: 2px solid #111111; border-radius: 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; }
+.zori-exe-title { margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; }
+.zori-ready-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #15803D; }
+.zori-close-btn { width: 44px; height: 44px; background: #FFF; border: 2px solid #111; border-radius: 13px; cursor: pointer; }
+.zori-solid-divider { width: 100%; height: 2px; background-color: #111111; margin: 20px 0; }
+.zori-chat-feed { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.zori-msg { padding: 14px 18px; border: 2px solid #111111; border-radius: 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; }
 .bot-msg { background-color: #FFFFFF; }
 .user-msg { background-color: #FDB813; align-self: flex-end; max-width: 80%; font-weight: 600; }
 .quick-prompts-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: #6E6E73; }
@@ -3495,9 +3495,9 @@ body {
 .pill-gold { background-color: #FDB813; }
 .pill-sky  { background-color: #BAE6FD; }
 .pill-mint { background-color: #A7F3D0; }
-.ziggy-input-form { display: flex; gap: 12px; }
-.ziggy-text-input { flex: 1; height: 50px; padding: 0 18px; background: #FFF; border: 2px solid #111; border-radius: 16px; font-family: 'Plus Jakarta Sans', sans-serif; }
-.ziggy-send-btn { height: 50px; padding: 0 26px; background: #141414; color: #FFF; border: 2px solid #111; border-radius: 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; cursor: pointer; }
+.zori-input-form { display: flex; gap: 12px; }
+.zori-text-input { flex: 1; height: 50px; padding: 0 18px; background: #FFF; border: 2px solid #111; border-radius: 16px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.zori-send-btn { height: 50px; padding: 0 26px; background: #141414; color: #FFF; border: 2px solid #111; border-radius: 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; cursor: pointer; }
 
 .profile-backdrop {
   position: fixed; inset: 0; z-index: 10002; background-color: rgba(17, 17, 17, 0.65); display: flex; justify-content: flex-end;
@@ -3650,7 +3650,7 @@ body.dark-theme .p2p-drawer,
 body.dark-theme .bag-drawer,
 body.dark-theme .profile-drawer,
 body.dark-theme .inspect-window,
-body.dark-theme .ziggy-window { background-color: #121214; border-color: #2E2E32; }
+body.dark-theme .zori-window { background-color: #121214; border-color: #2E2E32; }
 body.dark-theme .p2p-topbar,
 body.dark-theme .bag-topbar,
 body.dark-theme .bag-footer,
@@ -3667,7 +3667,7 @@ body.dark-theme .p2p-telemetry-bar { background-color: #1F1F23; border-color: #2
 body.dark-theme .p2p-invite-row input,
 body.dark-theme .p2p-chat-form input,
 body.dark-theme .profile-field input,
-body.dark-theme .ziggy-text-input,
+body.dark-theme .zori-text-input,
 body.dark-theme .dispatch-input { background-color: #222226; color: #F4F1EA; border-color: #2E2E32; }
 
 /* =========================================
@@ -3699,7 +3699,7 @@ body.dark-theme .dispatch-input { background-color: #222226; color: #F4F1EA; bor
   .p2p-btn-label { display: none; }
 }
 
-/* Phone fixes: keep the bookshelf and Ziggy banner inside the screen */
+/* Phone fixes: keep the bookshelf and Zori banner inside the screen */
 @media (max-width: 760px) {
   .hero-frame,
   .spotlights-grid,
@@ -3711,7 +3711,7 @@ body.dark-theme .dispatch-input { background-color: #222226; color: #F4F1EA; bor
   .shelf-card, .book-detail-card { padding: 20px 16px; }
   .book-main-info { grid-template-columns: 110px minmax(0, 1fr); }
   .book-detail-footer { flex-wrap: wrap; gap: 12px; }
-  .ziggy-banner { flex-direction: column; align-items: stretch; padding: 20px; }
+  .zori-banner { flex-direction: column; align-items: stretch; padding: 20px; }
 }
 
 /* Scroll reveal (see the end of script.js) */
@@ -3824,8 +3824,8 @@ body.dark-theme .ts-section { color: #F4F1EA; }
 @media (hover: none) { .zigzoo-cursor { display: none; } }
 
 @media (max-width: 760px) {
-  .ziggy-window, .inspect-window, .p2p-drawer, .bag-drawer, .profile-drawer,
-  .ziggy-text-input, .profile-field input { box-sizing: border-box; }
+  .zori-window, .inspect-window, .p2p-drawer, .bag-drawer, .profile-drawer,
+  .zori-text-input, .profile-field input { box-sizing: border-box; }
 
   /* compact header */
   .top-sticky-header { padding-top: 10px; }
@@ -3862,7 +3862,7 @@ body.dark-theme .ts-section { color: #F4F1EA; }
   .deals-section { margin-top: 44px; padding: 16px; }
   .spotlights-section, .standard-section, .essential-section, .winter-banner-wrap,
   .catalog-section, .bookshelf-section { margin-top: 44px; margin-bottom: 44px; padding: 0 16px; }
-  .ziggy-banner { margin: 32px 12px 0; }
+  .zori-banner { margin: 32px 12px 0; }
   .spotlights-heading, .standard-heading, .essential-heading,
   .catalog-heading, .bookshelf-heading { font-size: 27px; }
   .deal-card { flex-basis: 78vw; }
@@ -3886,14 +3886,14 @@ body.dark-theme .ts-section { color: #F4F1EA; }
   .p2p-drawer, .bag-drawer, .profile-drawer { height: 100dvh; box-shadow: none; border-left: 0; }
   .bag-item-title { white-space: normal; }
   .qty-btn, .bag-remove-btn { width: 36px; height: 36px; }
-  .ziggy-backdrop, .inspect-backdrop { padding: 10px; }
-  .ziggy-window { padding: 16px; max-height: calc(100dvh - 20px); overflow-y: auto; }
-  .ziggy-bot-tile { width: 44px; height: 44px; font-size: 22px; }
-  .ziggy-win-left { gap: 10px; min-width: 0; }
-  .ziggy-exe-title { font-size: 14px; }
-  .ziggy-close-btn { flex-shrink: 0; width: 40px; height: 40px; }
-  .ziggy-text-input { min-width: 0; font-size: 16px; }
-  .ziggy-send-btn { padding: 0 18px; }
+  .zori-backdrop, .inspect-backdrop { padding: 10px; }
+  .zori-window { padding: 16px; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  .zori-bot-tile { width: 44px; height: 44px; font-size: 22px; }
+  .zori-win-left { gap: 10px; min-width: 0; }
+  .zori-exe-title { font-size: 14px; }
+  .zori-close-btn { flex-shrink: 0; width: 40px; height: 40px; }
+  .zori-text-input { min-width: 0; font-size: 16px; }
+  .zori-send-btn { padding: 0 18px; }
   .zoom-hint-pill { display: none; }
   .inspect-img-stage { height: 260px; min-height: 0; }
   .inspect-title { font-size: 22px; }
@@ -3926,3 +3926,8 @@ body.dark-theme .ts-section { color: #F4F1EA; }
   .ar-top { padding: 4px 12px; }
   .ar-pill { display: none; }
 }
+
+/* Buy links (Flipkart / Amazon) */
+.buy-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+.buy-link { border: 2px solid #111; padding: 4px 10px; font-weight: 700; font-size: 12px; text-decoration: none; color: #111; background: #fff; box-shadow: 2px 2px 0 #111; }
+.buy-link:hover { background: #FDB813; }

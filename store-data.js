@@ -433,250 +433,220 @@ const ZIGZOO_STORE = {
 };
 
 // ============================================================================
-//  ESSENTIAL STORE: one section per card on the home page.
-//  SAMPLE products and prices - replace them with your real stock.
-//  To use a photo, change  img: emojiArt("...")  to  img: "your-photo.jpg"
+//  REAL PRODUCTS: well-known brands that are sold on Flipkart / Amazon.in.
+//  Prices are approximate and change often - confirm them on the store pages.
+//  Format: [brand, title, description, price in INR, image address]
+//  Put the image address inside the last "" of each row, e.g. "https://.../photo.jpg".
+//  Images: left blank on purpose. Products with an empty image show no picture.
 // ============================================================================
-function emojiArt(emoji) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="54" font-size="62" text-anchor="middle" dominant-baseline="middle">${emoji}</text></svg>`;
-  return "data:image/svg+xml," + encodeURIComponent(svg);
-}
-
-const ESSENTIAL_SECTIONS = {
-  "Pantry": {
-    title: "CHIKMAGALUR ROAST & NUTS",
-    desc: "Single-estate medium roast Arabica and slow-roasted salted almonds.",
-    items: [
-      { badge: "COFFEE", title: "Chikmagalur Arabica Whole Beans (250g)", desc: "Single-estate medium roast, packed whole.", price: 449, img: emojiArt("☕") },
-      { badge: "COFFEE", title: "Chikmagalur Filter Grind (250g)", desc: "Medium-fine grind for South Indian filters and pour-overs.", price: 429, img: emojiArt("🫘") },
-      { badge: "NUTS", title: "Slow-Roasted Salted Almonds (200g)", desc: "Dry roasted with a light pinch of sea salt.", price: 349, img: emojiArt("🌰") }
-    ]
-  },
-  "Care": {
-    title: "GENTLE CLEAN & BAMBOO KIT",
-    desc: "Charcoal bamboo brushes, copper tongue cleaner and organic body wash.",
-    items: [
-      { badge: "ORAL CARE", title: "Charcoal Bamboo Toothbrushes (Pack of 4)", desc: "Soft charcoal-infused bristles with bamboo handles.", price: 299, img: emojiArt("🪥") },
-      { badge: "ORAL CARE", title: "Copper Tongue Cleaner (Set of 2)", desc: "Smooth rounded edges, easy to rinse.", price: 199, img: emojiArt("👅") },
-      { badge: "BATH", title: "Organic Body Wash (250ml)", desc: "Mild plant-based wash for daily use.", price: 379, img: emojiArt("🧴") }
-    ]
-  },
-  "Study & Work": {
-    title: "120GSM DOTTED SKETCHBOOKS",
-    desc: "Lay-flat thread-bound notebooks with fountain-pen friendly paper.",
-    items: [
-      { badge: "NOTEBOOK", title: "Dotted Sketchbook A5 (120GSM)", desc: "Thread-bound, opens flat, 160 pages.", price: 399, img: emojiArt("📓") },
-      { badge: "NOTEBOOK", title: "Dotted Sketchbook A4 (120GSM)", desc: "Larger format for layouts and diagrams.", price: 599, img: emojiArt("📔") },
-      { badge: "STATIONERY", title: "Fineliner Pen Set (6 Pens)", desc: "Black fineliners in assorted tip widths.", price: 249, img: emojiArt("🖊️") }
-    ]
-  },
-  "Healthy Bites": {
-    title: "ROASTED MAKHANA & 70% CACAO",
-    desc: "Peri-peri popped lotus seeds and Idukki single-origin dark chocolate.",
-    items: [
-      { badge: "MAKHANA", title: "Peri-Peri Roasted Makhana (100g)", desc: "Crunchy popped lotus seeds with a peri-peri kick.", price: 199, img: emojiArt("🌶️") },
-      { badge: "MAKHANA", title: "Sea Salt Roasted Makhana (100g)", desc: "Lightly salted popped lotus seeds.", price: 179, img: emojiArt("🧂") },
-      { badge: "CHOCOLATE", title: "Idukki 70% Dark Chocolate Bar", desc: "Single-origin cacao from Kerala.", price: 249, img: emojiArt("🍫") }
-    ]
-  }
+const REAL_PRODUCTS = {
+ "Electronics": [
+  ["boAt", "boAt Stone 352 10W Bluetooth Speaker", "IPX7 water resistant, TWS pairing, Type-C charging.", 1299, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Dl7qzd40L._AC_UY436_FMwebp_QL65_.jpg"],
+  ["JBL", "JBL Go 3 Portable Bluetooth Speaker", "Compact waterproof speaker with punchy JBL sound.", 2999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61dqzNpSZXL._AC_UY327_FMwebp_QL65_.jpg"],
+  ["Amazon", "Amazon Echo Dot (5th Gen) Smart Speaker", "Alexa smart speaker with improved bass and temperature sensor.", 5499, "https://m.media-amazon.com/images/I/61MbLLagiVL._AC_SL1000_.jpg"],
+  ["Amazon", "Amazon Fire TV Stick 4K", "Streaming stick with Alexa Voice Remote.", 5999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51l2sExcJzL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["boAt", "boAt Airdopes 141 True Wireless Earbuds", "42-hour playback, ENx noise reduction, low-latency mode.", 1299, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71RFdy6y6LL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Noise", "Noise ColorFit Pulse 3 Smartwatch", "1.96-inch display with Bluetooth calling.", 1799, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DEUVd9PwL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Amazon", "Kindle (11th Gen) 16GB E-reader", "6-inch glare-free 300 ppi display with adjustable front light.", 10999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61t4Jy1ZMcL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Fujifilm", "Fujifilm Instax Mini 12 Instant Camera", "Instant film camera with automatic exposure.", 6999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61erc7ly+ZL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Anker", "Anker Soundcore Life Q30 ANC Headphones", "Hybrid active noise cancelling, 40-hour battery.", 7999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51V2SOMrpXL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Realme", "realme Buds T110 Wireless Earbuds", "AI ENC calls and 38-hour total playback.", 1299, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LKTD-YnrL._AC_UY327_FMwebp_QL65_.jpg"],
+  ["Zebronics", "Zebronics Juke Bar 9100 Pro Dolby Soundbar", "200W soundbar with wireless subwoofer.", 8999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71r-bf42LqL._AC_UY327_FMwebp_QL65_.jpg"],
+  ["Mi", "Mi Smart Speaker with Google Assistant", "Voice-controlled smart speaker for music and home control.", 3999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81wYKP3G7AL._AC_UY327_FMwebp_QL65_.jpg"]
+],
+ "Mobiles": [
+  ["Samsung", "Samsung Galaxy M15 5G (6GB/128GB)", "6000mAh battery and 6.5-inch sAMOLED display.", 12999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81h7H0YyfLL._AC_UY327_FMwebp_QL65_.jpg"],
+  ["Redmi", "Redmi 13 5G (6GB/128GB)", "Snapdragon 4 Gen 2 AE with 108MP camera.", 12999, "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/j/0/h/-original-imahgkgxzhenmsyt.jpeg?q=70"],
+  ["OnePlus", "OnePlus Nord CE 6 Lite 5G (8GB/128GB)", "5500mAh battery with 80W SUPERVOOC charging and 120Hz AMOLED display.", 19999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61T18EfkX0L._AC_UY327_FMwebp_QL65_.jpg"],
+  ["Realme", "realme NARZO 70 Turbo 5G (8GB/128GB)", "50MP Sony IMX890 OIS camera and 67W SUPERVOOC charge.", 18999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kIK8UyA3L._AC_UY436_FMwebp_QL65_.jpg"],
+  ["iQOO", "iQOO Z9x 5G (6GB/128GB)", "Snapdragon 6 Gen 1 processor with 6000mAh ultra-slim battery.", 14499, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_DARg3tjSIWeVXe5mPniLpfvO-9AC9KqzH9Quk3ZKxw&s=10"],
+  ["Samsung", "Samsung Galaxy S25 Ultra 5G (12GB/256GB)", "6.9-inch Dynamic AMOLED 2X, Snapdragon 8 Elite, 200MP quad camera with S Pen.", 129999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/7114RlvzXnL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Apple", "Apple iPhone 17 Pro Max (256GB)", "A19 Pro chip, 6.9-inch OLED ProMotion display, and triple 48MP rear cameras.", 145900, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71lm2VKd5pL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Google", "Google Pixel 10 Pro (16GB/256GB)", "Google Tensor G5 chip, 6.3-inch Super Actua OLED, and triple pro camera system.", 109999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51z5Z0u9bQL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["OnePlus", "OnePlus 15 5G (12GB/256GB)", "Snapdragon 8 Elite Gen 5, 165Hz LTPO AMOLED, and 7300mAh battery with 120W charging.", 89899, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/616kkUbRg4L._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Xiaomi", "Xiaomi 17 Ultra (16GB/512GB)", "1-inch Sony LYT-900 Leica quad camera with 200MP periscope telephoto and Snapdragon 8 Elite.", 139999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71KfhNgK6qL._AC_UY436_FMwebp_QL65_.jpg"],
+  ["Samsung", "Samsung Galaxy S26 Ultra 5G (16GB/1TB)", "6.9-inch Dynamic LTPO AMOLED 2X with Privacy Display, Snapdragon 8 Elite Gen 5 for Galaxy, and 200MP quad camera.", 174999, "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/t/d/o/-resized-original-imahgfmztybfugwr.jpeg?q=70"],
+  ["Samsung", "Samsung Galaxy Z TriFold (16GB/512GB)", "10-inch tri-fold Dynamic LTPO AMOLED 2X display, Snapdragon 8 Elite, 200MP triple camera, and 5600mAh battery.", 399999, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF_bJoxjI9L2gRiAX15FAbHXdTD2dogBWrg4jGSRJe4A&s"],
+ ],
+ "Laptops": [
+  ["Logitech", "Logitech M331 Silent Plus Wireless Mouse", "Silent clicks with 24-month battery life.", 1295, ""],
+  ["Logitech", "Logitech K380 Multi-Device Bluetooth Keyboard", "Slim keyboard that pairs with three devices.", 2995, ""],
+  ["SanDisk", "SanDisk Extreme Portable SSD 1TB", "Rugged portable SSD with USB-C.", 9999, ""],
+  ["Acer", "Acer EK220Q 21.5-inch Full HD Monitor", "IPS-style VA panel, 75Hz, VGA and HDMI.", 5499, ""],
+  ["Logitech", "Logitech C270 HD Webcam", "720p video calling with built-in mic.", 2295, ""],
+  ["Havit", "Havit HV-F2056 Laptop Cooling Pad", "Three-fan cooler for 15.6-inch laptops.", 1299, ""],
+  ["TP-Link", "TP-Link Archer T3U Plus WiFi Adapter", "Dual-band USB 3.0 Wi-Fi adapter.", 1399, ""],
+  ["Seagate", "Seagate One Touch 2TB External Hard Drive", "Portable USB 3.0 backup drive.", 6999, ""],
+  ["HP", "HP 330 Wireless Keyboard and Mouse Combo", "Full-size keyboard with wireless mouse.", 1299, ""],
+  ["Epson", "Epson EcoTank L3250 Wi-Fi Printer", "Ink tank all-in-one print, scan and copy.", 14999, ""],
+  ["Amazon", "AmazonBasics 15.6-inch Laptop Sleeve", "Padded neoprene sleeve.", 799, ""],
+  ["Portronics", "Portronics My Buddy Plus Laptop Stand", "Adjustable foldable laptop stand.", 1099, ""]
+ ],
+ "Utilities": [
+  ["Milton", "Milton Thermosteel Flip Lid Flask 1000ml", "Double-wall steel flask keeps drinks hot or cold.", 899, ""],
+  ["Pigeon", "Pigeon Amaze Plus 1.5L Electric Kettle", "Stainless steel body with auto cut-off.", 699, ""],
+  ["Stanley", "Stanley Powerlock 5m Measuring Tape", "Metric and inch markings with lock.", 349, ""],
+  ["Philips", "Philips 9W LED Bulb (Pack of 4)", "Cool daylight B22 LED bulbs.", 449, ""],
+  ["Milton", "Milton Executive Lunch Box with 3 Containers", "Insulated lunch box with steel containers.", 649, ""],
+  ["Gala", "Gala Quick Spin Mop with Bucket", "Spin mop with refill and bucket.", 1099, ""],
+  ["Duracell", "Duracell Ultra AA Alkaline Batteries (10 pack)", "Long-lasting alkaline cells.", 499, ""],
+  ["Taparia", "Taparia Screwdriver Set (Pack of 6)", "Basic repair screwdriver set.", 349, ""],
+  ["Casio", "Casio TQ-141 Table Alarm Clock", "Analog clock with alarm.", 599, ""],
+  ["Borosil", "Borosil Hydra Stainless Steel Bottle 1L", "Leak-proof steel water bottle.", 499, ""],
+  ["Amazon", "AmazonBasics 4-Socket Extension Board", "Surge-protected extension board.", 599, ""],
+  ["Cello", "Cello Plastic Storage Basket Set", "Stackable multipurpose storage baskets.", 549, ""]
+ ],
+ "Fashion": [
+  ["Levis", "Levi's 511 Slim Fit Men's Jeans", "Slim fit stretch denim.", 2499, ""],
+  ["Jockey", "Jockey Men's Cotton Round Neck T-Shirt", "Soft combed-cotton tee.", 599, ""],
+  ["Puma", "Puma Smash v2 Sneakers", "Classic low-top court sneakers.", 2999, ""],
+  ["Adidas", "Adidas Adilette Shower Slides", "Lightweight cushioned slides.", 1499, ""],
+  ["Skybags", "Skybags Brat 1 Laptop Backpack", "Padded backpack with laptop compartment.", 1299, ""],
+  ["Casio", "Casio F-91W Digital Watch", "Classic digital watch with alarm and stopwatch.", 1295, ""],
+  ["Ray-Ban", "Ray-Ban Aviator RB3025 Sunglasses", "Classic metal aviator frame.", 8500, ""],
+  ["WildHorn", "WildHorn Genuine Leather Men's Wallet", "Bi-fold wallet with RFID protection.", 699, ""],
+  ["Van Heusen", "Van Heusen Men's Regular Fit Formal Shirt", "Cotton-blend formal shirt.", 1299, ""],
+  ["American Tourister", "American Tourister Ivy 55cm Cabin Trolley", "Hard-shell cabin luggage.", 3999, ""],
+  ["Puma", "Puma Essential Baseball Cap", "Adjustable cotton cap.", 799, ""],
+  ["Campus", "Campus Oxyfit Men's Running Shoes", "Lightweight running shoes.", 1299, ""]
+ ],
+ "Beauty": [
+  ["Dove", "Dove Intense Repair Shampoo 650ml", "Repairing shampoo for damaged hair.", 520, ""],
+  ["TRESemme", "TRESemme Keratin Smooth Shampoo 580ml", "Smoothing shampoo with keratin.", 575, ""],
+  ["Nivea", "Nivea Soft Light Moisturiser Cream 300ml", "Light cream for face, hands and body.", 350, ""],
+  ["Maybelline", "Maybelline Colossal Kajal", "Smudge-proof black kajal.", 240, ""],
+  ["Himalaya", "Himalaya Purifying Neem Face Wash 150ml", "Neem and turmeric face wash.", 190, ""],
+  ["Plum", "Plum Green Tea Oil-Free Moisturizer", "Light gel moisturiser for oily skin.", 380, ""],
+  ["Vaseline", "Vaseline Lip Therapy Rosy Lips", "Moisturising lip balm.", 140, ""],
+  ["Mamaearth", "Mamaearth Onion Shampoo 400ml", "Onion and plant keratin shampoo.", 499, ""],
+  ["Havells", "Havells HD3151 Hair Dryer", "1200W hair dryer with cool shot.", 899, ""],
+  ["Garnier", "Garnier Micellar Cleansing Water 125ml", "Removes makeup and impurities.", 199, ""],
+  ["Neutrogena", "Neutrogena Hydro Boost Water Gel 50g", "Hyaluronic acid hydrating gel.", 799, ""],
+  ["Biotique", "Biotique Bio Almond Oil Soothing Body Lotion", "Almond-based body lotion.", 275, ""]
+ ],
+ "Books": [
+  ["Mark Manson", "The Subtle Art of Not Giving a F*ck", "By Mark Manson. Counterintuitive approach to living well.", 399, ""],
+  ["Cal Newport", "Deep Work", "By Cal Newport. Rules for focused success.", 450, ""],
+  ["Napoleon Hill", "Think and Grow Rich", "By Napoleon Hill. Classic on success and wealth.", 199, ""],
+  ["Yuval Noah Harari", "Sapiens: A Brief History of Humankind", "By Yuval Noah Harari.", 499, ""],
+  ["A.P.J. Abdul Kalam", "Wings of Fire", "By A.P.J. Abdul Kalam. An autobiography.", 250, ""],
+  ["Peter Thiel", "Zero to One", "By Peter Thiel. Notes on startups.", 399, ""],
+  ["Robin Sharma", "The Monk Who Sold His Ferrari", "By Robin Sharma. A fable about fulfilling dreams.", 199, ""],
+  ["J.K. Rowling", "Harry Potter and the Philosopher's Stone", "By J.K. Rowling.", 499, ""],
+  ["J.R.R. Tolkien", "The Hobbit", "By J.R.R. Tolkien.", 399, ""],
+  ["Stephen Hawking", "A Brief History of Time", "By Stephen Hawking.", 399, ""],
+  ["Viktor Frankl", "Man's Search for Meaning", "By Viktor E. Frankl.", 250, ""],
+  ["Khaled Hosseini", "The Kite Runner", "By Khaled Hosseini.", 399, ""]
+ ],
+ "Furniture": [
+  ["Green Soul", "Green Soul Beast Ergonomic Office Chair", "Mesh back office chair with lumbar support.", 12999, ""],
+  ["CELLBELL", "CELLBELL C104 Ergonomic Mesh Office Chair", "Adjustable mesh chair with headrest.", 6499, ""],
+  ["Nilkamal", "Nilkamal Novella 18 Plastic Chair", "Durable armchair for home and office.", 1599, ""],
+  ["Wakefit", "Wakefit Orthopedic Memory Foam Mattress", "Single-size memory foam mattress.", 8999, ""],
+  ["Nilkamal", "Nilkamal Crusoe Plastic Stool", "Stackable multipurpose stool.", 499, ""],
+  ["Amazon", "Amazon Basics Foldable Study Table", "Portable foldable table.", 1999, ""],
+  ["Solimo", "Solimo Folding Chair", "Lightweight foldable chair.", 1799, ""],
+  ["Wakefit", "Wakefit Study Table with Drawer", "Compact engineered wood desk.", 5999, ""],
+  ["Nilkamal", "Nilkamal Spiro Shoe Rack", "Multi-tier shoe rack.", 1299, ""],
+  ["Philips", "Philips Wiz LED Floor Lamp", "Smart LED floor lamp.", 3499, ""],
+  ["Amazon", "Amazon Basics Wall Mirror", "Round wall-mounted mirror.", 1299, ""],
+  ["Solimo", "Solimo Engineered Wood Bookshelf", "Open bookshelf for books and decor.", 3299, ""]
+ ],
+ "Pantry": [
+  ["Tata Tea", "Tata Tea Gold 1kg", "Blend of Assam leaf and long-leaf tea.", 585, ""],
+  ["Brooke Bond", "Brooke Bond Red Label Tea 1kg", "Strong Indian chai blend.", 525, ""],
+  ["Nescafe", "Nescafe Classic Instant Coffee 200g", "100% pure instant coffee.", 649, ""],
+  ["Bru", "Bru Gold Instant Coffee 100g", "Freeze-dried instant coffee.", 345, ""],
+  ["Happilo", "Happilo Premium California Almonds 500g", "Natural whole almonds.", 499, ""],
+  ["Happilo", "Happilo Premium Whole Cashews 500g", "W320 whole cashew nuts.", 549, ""],
+  ["Dabur", "Dabur Honey 500g", "100% pure honey.", 199, ""],
+  ["Quaker", "Quaker Oats 1kg", "Whole grain rolled oats.", 209, ""],
+  ["Kelloggs", "Kellogg's Corn Flakes Original 875g", "Crunchy breakfast cereal.", 379, ""],
+  ["Everest", "Everest Garam Masala 100g", "Blended spice mix.", 99, ""],
+  ["Aashirvaad", "Aashirvaad Shudh Chakki Atta 5kg", "Whole wheat flour.", 289, ""],
+  ["Saffola", "Saffola Gold Edible Oil 1L", "Blended rice bran and sunflower oil.", 199, ""],
+  ["Nutella", "Nutella Hazelnut Spread with Cocoa 350g", "Hazelnut and cocoa spread.", 399, ""],
+  ["Pintola", "Pintola All Natural Peanut Butter Crunchy 1kg", "Unsweetened crunchy peanut butter.", 449, ""],
+  ["Tata Sampann", "Tata Sampann Unpolished Toor Dal 1kg", "Unpolished pulses.", 179, ""]
+ ],
+ "Care": [
+  ["Colgate", "Colgate Strong Teeth Toothpaste 200g", "Cavity protection toothpaste.", 115, ""],
+  ["Sensodyne", "Sensodyne Repair and Protect Toothpaste 100g", "Sensitivity toothpaste.", 235, ""],
+  ["Oral-B", "Oral-B Cross Action Toothbrush (Pack of 4)", "Medium bristle toothbrushes.", 220, ""],
+  ["Dettol", "Dettol Original Soap 125g (Pack of 4)", "Antibacterial bathing soap.", 190, ""],
+  ["Lifebuoy", "Lifebuoy Total 10 Handwash 750ml", "Germ-protection handwash refill.", 140, ""],
+  ["Dove", "Dove Cream Beauty Bathing Bar 100g (Pack of 3)", "Moisturising beauty bar.", 180, ""],
+  ["Vaseline", "Vaseline Intensive Care Body Lotion 400ml", "Deep moisture body lotion.", 299, ""],
+  ["Parachute", "Parachute 100% Pure Coconut Oil 600ml", "Edible grade coconut oil.", 299, ""],
+  ["Head & Shoulders", "Head & Shoulders Cool Menthol Shampoo 650ml", "Anti-dandruff shampoo.", 550, ""],
+  ["Listerine", "Listerine Cool Mint Mouthwash 500ml", "Antiseptic mouthwash.", 285, ""],
+  ["Dabur", "Dabur Red Toothpaste 200g", "Ayurvedic toothpaste.", 120, ""],
+  ["Pears", "Pears Pure and Gentle Soap 125g (Pack of 3)", "Glycerine soap.", 210, ""],
+  ["Johnsons", "Johnson's Baby Oil 200ml", "Gentle moisturising baby oil.", 235, ""],
+  ["Savlon", "Savlon Antiseptic Liquid 500ml", "First aid antiseptic liquid.", 235, ""],
+  ["Nivea", "Nivea Men Deodorant Fresh Active 150ml", "Long-lasting deodorant.", 215, ""]
+ ],
+ "Study & Work": [
+  ["Leuchtturm1917", "Leuchtturm1917 Medium A5 Dotted Notebook", "120GSM paper, numbered pages, hardcover.", 1999, ""],
+  ["Classmate", "Classmate Soft Cover 6 Subject Spiral Notebook", "300-page notebook.", 240, ""],
+  ["Pilot", "Pilot V5 Hi-Tecpoint Pen (Pack of 5)", "Liquid ink rollerball pens.", 499, ""],
+  ["Parker", "Parker Vector Standard Ball Pen", "Stainless steel trim ball pen.", 299, ""],
+  ["Staedtler", "Staedtler Noris HB Pencils (Pack of 12)", "Classic HB pencils.", 240, ""],
+  ["Apsara", "Apsara Platinum Pencils (Pack of 20)", "Extra dark pencils.", 110, ""],
+  ["3M", "Post-it Sticky Notes 3x3 inch (Pack of 5)", "Colourful repositionable notes.", 449, ""],
+  ["Casio", "Casio FX-991EX Classwiz Scientific Calculator", "Scientific calculator.", 1695, ""],
+  ["Stabilo", "Stabilo Boss Original Highlighters (Pack of 4)", "Chisel-tip highlighters.", 349, ""],
+  ["Faber-Castell", "Faber-Castell Classic Colour Pencils (48)", "Colour pencils in tin box.", 549, ""],
+  ["Pentel", "Pentel EnerGel BL77 Gel Pens (Pack of 3)", "Quick-drying gel ink.", 290, ""],
+  ["Kangaro", "Kangaro HD-10 Stapler", "Compact office stapler.", 85, ""],
+  ["Camlin", "Camlin Geometry Box", "Compass, protractor and set squares.", 145, ""],
+  ["Scotch", "Scotch Magic Tape 3/4 inch", "Invisible tape for paper.", 135, ""],
+  ["Cello", "Cello Butterflow Ball Pens (Pack of 25)", "Smooth ball pens.", 250, ""]
+ ],
+ "Healthy Bites": [
+  ["RiteBite", "RiteBite Max Protein Daily Bar (Pack of 6)", "High-protein snack bars.", 360, ""],
+  ["Yoga Bar", "Yoga Bar Multigrain Energy Bars (Pack of 10)", "Oats and nuts energy bars.", 400, ""],
+  ["True Elements", "True Elements Roasted Seeds Mix 250g", "Pumpkin, sunflower, chia and flax mix.", 250, ""],
+  ["True Elements", "True Elements Rolled Oats 1kg", "Wholegrain rolled oats.", 220, ""],
+  ["Farmley", "Farmley Roasted Makhana Peri Peri 90g", "Roasted fox nuts.", 149, ""],
+  ["Kelloggs", "Kellogg's Muesli Fruit and Nut 750g", "Crunchy muesli with dried fruit.", 379, ""],
+  ["Amul", "Amul Dark Chocolate 55% 150g", "Dark chocolate bar.", 150, ""],
+  ["Lindt", "Lindt Excellence 70% Cocoa Dark Chocolate 100g", "Smooth dark chocolate.", 450, ""],
+  ["Tata Soulfull", "Tata Soulfull Ragi Bites Choco Fills 250g", "Ragi cereal snack.", 190, ""],
+  ["Organic India", "Organic India Tulsi Green Tea 25 bags", "Herbal tea bags.", 200, ""],
+  ["Happilo", "Happilo Premium Trail Mix 200g", "Nuts, seeds and berries.", 220, ""],
+  ["Pintola", "Pintola Peanut Butter Creamy 350g", "Unsweetened peanut butter.", 180, ""],
+  ["Paper Boat", "Paper Boat Aamras 200ml (Pack of 6)", "Mango drink.", 180, ""],
+  ["Nutty Gritties", "Nutty Gritties Dry Fruit Mix 500g", "Mixed dry fruits.", 480, ""],
+  ["Wholsum", "Wholsum Foods Oat Cookies Pack", "Whole grain cookies.", 150, ""]
+ ]
 };
 
-Object.assign(ZIGZOO_STORE.categories, ESSENTIAL_SECTIONS);
-
-// ============================================================================
-//  TWO EXTRA ROWS PER SECTION (SAMPLE products and prices - replace with real stock)
-//  Format: [badge, title, description, price in INR, emoji]
-// ============================================================================
-const EXTRA_ROWS = {
-  "Electronics": [
-    ["AUDIO", "Portable Bluetooth Speaker", "Compact speaker with deep bass.", 2499, "🔊"],
-    ["AUDIO", "True Wireless Earbuds", "Pocket case with touch controls.", 1999, "🎧"],
-    ["CAMERA", "Compact Action Camera", "Rugged body for travel clips.", 8999, "📷"],
-    ["WEARABLE", "Fitness Smartwatch", "Heart-rate and step tracking.", 3499, "⌚"],
-    ["VIDEO", "Mini LED Projector", "Small projector for movie nights.", 7499, "📽️"],
-    ["AUDIO", "Retro FM Radio", "Dial tuning with a rechargeable cell.", 1299, "📻"]
-  ],
-  "Mobiles": [
-    ["CASE", "Clear Shockproof Phone Case", "Raised edges protect the camera.", 499, "📱"],
-    ["CHARGER", "65W GaN Fast Charger", "Two USB-C ports in a small body.", 1799, "🔌"],
-    ["CABLE", "Braided USB-C Cable (2m)", "Tough nylon braiding.", 399, "➰"],
-    ["PROTECTION", "Tempered Glass (Pack of 2)", "Easy-fit screen guards.", 299, "🛡️"],
-    ["MOUNT", "Magnetic Car Phone Mount", "Holds firmly on the dashboard.", 699, "🧲"],
-    ["CREATOR", "Phone Tripod with Remote", "Extends for photos and calls.", 899, "🤳"]
-  ],
-  "Laptops": [
-    ["INPUT", "Silent Wireless Mouse", "Quiet clicks, long battery life.", 799, "🖱️"],
-    ["INPUT", "Slim Wireless Keyboard", "Low-profile keys for travel.", 1899, "⌨️"],
-    ["STORAGE", "1TB Portable SSD", "Fast backups in a pocket size.", 6999, "💾"],
-    ["DISPLAY", "24-inch Full HD Monitor", "A second screen for work.", 9499, "🖥️"],
-    ["CARRY", "Padded Laptop Sleeve (14-inch)", "Water-resistant soft lining.", 899, "💼"],
-    ["VIDEO", "1080p Webcam", "Built-in mic for meetings.", 1999, "🎥"]
-  ],
-  "Utilities": [
-    ["KITCHEN", "Insulated Steel Bottle (1L)", "Keeps drinks hot or cold.", 699, "🍶"],
-    ["KITCHEN", "Electric Kettle (1.5L)", "Auto shut-off when boiled.", 1099, "🫖"],
-    ["HOME", "Rechargeable Table Fan", "Three speeds, works unplugged.", 1499, "🌀"],
-    ["HOME", "LED Emergency Torch", "Bright beam for power cuts.", 449, "🔦"],
-    ["TOOLS", "Home Tool Kit (24 pcs)", "Everyday repair essentials.", 999, "🧰"],
-    ["TIME", "Silent Analog Alarm Clock", "No ticking, soft night light.", 549, "⏰"]
-  ],
-  "Fashion": [
-    ["APPAREL", "Cotton Crew T-Shirt", "Soft everyday fit.", 499, "👕"],
-    ["APPAREL", "Pullover Hoodie", "Warm fleece with front pocket.", 1299, "🧥"],
-    ["FOOTWEAR", "Everyday Canvas Sneakers", "Lightweight lace-ups.", 1499, "👟"],
-    ["BAGS", "Daypack Backpack (20L)", "Laptop pocket and bottle holder.", 1199, "🎒"],
-    ["ACCESSORY", "Classic Baseball Cap", "Adjustable strap.", 399, "🧢"],
-    ["ACCESSORY", "Compact Folding Umbrella", "Windproof ribs.", 599, "☂️"]
-  ],
-  "Beauty": [
-    ["LIPS", "Shea Butter Lip Balm", "Everyday moisture.", 199, "💄"],
-    ["HAIR", "Mild Daily Shampoo (300ml)", "Gentle cleansing.", 349, "🧴"],
-    ["HAIR", "Neem Wood Comb", "Wide teeth for less pulling.", 179, "🪮"],
-    ["BATH", "Handmade Soap (Pack of 3)", "Cold-process bars.", 299, "🧼"],
-    ["SKIN", "Aloe Vera Gel (200g)", "Light and cooling.", 249, "🌿"],
-    ["BATH", "Cotton Face Towels (Set of 4)", "Soft and quick drying.", 399, "🧖"]
-  ],
-  "Books": [
-    ["SKILLS", "Blank Writing Journal", "Hardbound, ruled pages.", 299, "📔"],
-    ["STORIES", "Short Stories Collection (Sample)", "Placeholder fiction title.", 249, "📕"],
-    ["SCIENCE", "Popular Science Reader (Sample)", "Placeholder science title.", 349, "📘"],
-    ["COOKING", "Home Cooking Handbook (Sample)", "Placeholder recipe title.", 399, "📗"],
-    ["ACCESSORY", "Magnetic Bookmarks (Set of 6)", "Stay put between pages.", 149, "🔖"],
-    ["ACCESSORY", "Clip-On Reading Light", "Rechargeable, warm glow.", 449, "💡"]
-  ],
-  "Furniture": [
-    ["SEATING", "Mesh Back Office Chair", "Adjustable height.", 4999, "🪑"],
-    ["DESK", "Compact Study Table", "Fits small rooms.", 3499, "🗄️"],
-    ["SEATING", "Bean Bag Cover (XL)", "Faux leather, filling not included.", 899, "🛋️"],
-    ["BEDROOM", "Bedside Table with Drawer", "Engineered wood.", 1999, "🛏️"],
-    ["DECOR", "Round Wall Mirror", "Thin metal frame.", 1299, "🪞"],
-    ["DECOR", "Indoor Planter Stand", "Holds one medium pot.", 799, "🪴"]
-  ],
-  "Pantry": [
-    ["NUTS", "Roasted Cashews (200g)", "Lightly salted.", 399, "🥜"],
-    ["SWEET", "Wild Forest Honey (250g)", "Raw and unblended.", 299, "🍯"],
-    ["TEA", "Assam CTC Tea (250g)", "Strong morning brew.", 199, "🍵"],
-    ["DRY FRUIT", "Seedless Dates (500g)", "Naturally sweet.", 279, "🌴"],
-    ["SPICE", "Whole Black Pepper (100g)", "Bold aroma.", 179, "🌶️"],
-    ["GRAIN", "Rolled Oats (1kg)", "Quick breakfast base.", 229, "🥣"]
-  ],
-  "Care": [
-    ["ORAL CARE", "Herbal Toothpaste (100g)", "Fresh minty finish.", 149, "🪥"],
-    ["BATH", "Natural Loofah (Pack of 2)", "Gentle scrub.", 199, "🧽"],
-    ["BATH", "Neem Soap Bar", "Everyday cleansing.", 99, "🧼"],
-    ["HAND CARE", "Liquid Hand Wash (500ml)", "Mild on skin.", 179, "🫧"],
-    ["SKIN", "Coconut Body Oil (200ml)", "Cold pressed.", 249, "🥥"],
-    ["KIT", "Cotton Travel Pouch", "Holds your daily kit.", 299, "👝"]
-  ],
-  "Study & Work": [
-    ["STATIONERY", "Highlighter Set (5 Colours)", "Soft shades.", 199, "🖍️"],
-    ["STATIONERY", "Sticky Notes Pack", "Four pad sizes.", 129, "🗒️"],
-    ["STATIONERY", "Mechanical Pencil Set", "With spare leads.", 179, "✏️"],
-    ["DESK", "Wooden Desk Organiser", "Keeps pens tidy.", 549, "🗃️"],
-    ["STATIONERY", "Steel Ruler and Scissors", "Basic cutting kit.", 149, "📏"],
-    ["NOTEBOOK", "Weekly Planner Pad", "Undated, 52 sheets.", 249, "🗓️"]
-  ],
-  "Healthy Bites": [
-    ["SNACK", "Trail Mix (200g)", "Nuts, seeds and raisins.", 299, "🥜"],
-    ["SNACK", "Baked Ragi Chips (100g)", "Crisp and light.", 99, "🍘"],
-    ["BAR", "Oat and Date Bars (Pack of 6)", "No-bake style.", 349, "🍫"],
-    ["SEEDS", "Roasted Pumpkin Seeds (150g)", "Lightly salted.", 219, "🎃"],
-    ["FRUIT", "Dried Mango Slices (150g)", "Chewy and tangy.", 249, "🥭"],
-    ["SNACK", "Roasted Chana (200g)", "Classic crunchy bite.", 89, "🫘"]
-  ],
+const ESSENTIAL_META = {
+ "Pantry": {
+  "title": "CHIKMAGALUR ROAST & NUTS",
+  "desc": "Everyday tea, coffee, nuts, oils and staples from brands you know."
+ },
+ "Care": {
+  "title": "GENTLE CLEAN & BAMBOO KIT",
+  "desc": "Oral care, bath and daily hygiene from trusted brands."
+ },
+ "Study & Work": {
+  "title": "120GSM DOTTED SKETCHBOOKS",
+  "desc": "Notebooks, pens and desk stationery for study and work."
+ },
+ "Healthy Bites": {
+  "title": "ROASTED MAKHANA & 70% CACAO",
+  "desc": "Protein bars, seeds, makhana and dark chocolate."
+ }
 };
 
-Object.entries(EXTRA_ROWS).forEach(([name, rows]) => {
-  ZIGZOO_STORE.categories[name].items.push(
-    ...rows.map(([badge, title, desc, price, emoji]) => ({ badge, title, desc, price, img: emojiArt(emoji) }))
-  );
-});
-
-// ============================================================================
-//  TWO MORE ROWS PER SECTION (SAMPLE products and prices)
-//  Format: badge|title|description|price in INR|emoji
-// ============================================================================
-const MORE_ROWS = {
-"Electronics": `AUDIO|Bookshelf Speaker Pair|Wood-finish stereo speakers.|4999|🔈
-CAMERA|Instant Print Camera|Prints in under a minute.|5999|📸
-GAMING|Retro Handheld Console|Pocket-size classic play.|3299|🕹️
-POWER|Surge Protector Strip|Six sockets with a master switch.|799|🔌
-STORAGE|128GB Memory Card|For cameras and drones.|899|💳
-DISPLAY|Digital Photo Frame|Slideshow for family photos.|3999|🖼️`,
-"Mobiles": `AUDIO|Wired Earphones with Mic|Reliable call quality.|349|🎧
-POWER|20000mAh Power Bank|Two full days of top-ups.|1699|🔋
-ACCESSORY|Phone Ring Grip|One-hand comfort.|149|💍
-CASE|Waterproof Phone Pouch|For monsoon commutes.|249|💧
-STYLUS|Capacitive Stylus Pen|Smooth note taking.|599|🖊️
-CARE|Screen Cleaning Kit|Spray and microfibre cloth.|199|🧽`,
-"Laptops": `COOLING|Laptop Cooling Pad|Quiet twin fans.|999|❄️
-STAND|Foldable Aluminium Riser|Raises the screen to eye level.|1199|📐
-AUDIO|USB Desk Microphone|Clear voice for meetings.|2799|🎙️
-NETWORK|Dual-Band Wi-Fi Adapter|Plug-and-play USB.|899|📶
-INPUT|Large Desk Mat|Stitched edges, 800 x 300 mm.|499|🟫
-SECURITY|Laptop Cable Lock|Keyed steel cable.|699|🔒`,
-"Utilities": `HOME|Cotton Storage Baskets (Set of 3)|Foldable shelf bins.|599|🧺
-KITCHEN|Stainless Lunch Box|Three leak-resistant tiers.|749|🍱
-HOME|Extension Cord (5m)|Heavy-duty cable.|449|🪢
-CLEANING|Microfibre Mop Set|With two spare heads.|899|🧹
-GARDEN|Watering Can (2L)|Long narrow spout.|299|🚿
-TOOLS|Digital Measuring Tape|Backlit readout.|1099|📏`,
-"Fashion": `APPAREL|Slim Fit Denim Jeans|Mid-rise stretch denim.|1599|👖
-APPAREL|Linen Casual Shirt|Breathable summer weave.|1199|👔
-FOOTWEAR|Cushioned Flip-Flops|Soft everyday sole.|349|🩴
-ACCESSORY|Leather-Look Wallet|Six card slots.|499|👛
-ACCESSORY|Analog Wrist Watch|Minimal dial.|1799|⌚
-APPAREL|Printed Cotton Scarf|Light and versatile.|449|🧣`,
-"Beauty": `HAIR|Conditioner (200ml)|Smooths and detangles.|299|🧴
-SKIN|Rose Water Mist (100ml)|Refreshing toner.|149|🌹
-NAILS|Nail Care Kit|Clipper, file and buffer.|249|💅
-HAIR|Compact Hair Dryer|Two heat settings.|1099|💨
-SKIN|Clay Face Mask (100g)|Weekly deep cleanse.|349|🏺
-SKIN|Hand Cream (75ml)|Non-greasy.|199|🤲`,
-"Books": `POETRY|Poetry Anthology (Sample)|Placeholder poetry title.|299|📜
-HISTORY|History Companion (Sample)|Placeholder history title.|499|🏛️
-TRAVEL|Travel Journal|Pockets for tickets and maps.|379|🧭
-KIDS|Activity Book (Sample)|Puzzles and colouring.|199|🧩
-STATIONERY|Wooden Book Stand|Adjustable reading angle.|599|📖
-STATIONERY|Page Flags (200 pcs)|Colour-coded notes.|99|🚩`,
-"Furniture": `STORAGE|Wall Shelf Set (3 pcs)|Floating wooden shelves.|899|🪵
-SEATING|Folding Chair|Easy to stack away.|1399|🪑
-STORAGE|Shoe Rack (4 Tier)|Holds about twelve pairs.|1099|👞
-DECOR|Arc Floor Lamp|Warm ambient light.|2499|🛋️
-ENTRY|Coat Hook Rail|Five sturdy hooks.|449|🧥
-DECOR|Woven Floor Rug|Washable cotton.|1599|🧶`,
-"Pantry": `COFFEE|Cold Brew Bags (Pack of 8)|Steep overnight.|399|🧊
-NUTS|Roasted Pistachios (150g)|Salted in shell.|449|🥜
-SWEET|Palm Jaggery (500g)|Unrefined sweetener.|199|🟤
-SPICE|Turmeric Powder (200g)|Deep colour and aroma.|129|🟡
-OIL|Cold-Pressed Groundnut Oil (1L)|Traditional method.|349|🫙
-GRAIN|Foxtail Millet (1kg)|Wholesome staple.|179|🌾`,
-"Care": `ORAL CARE|Dental Floss (50m)|Mint waxed.|129|🦷
-BATH|Bath Salt Jar (250g)|Relaxing soak.|299|🛁
-HAIR|Shampoo Bar|Plastic-free wash.|249|🧼
-SKIN|Reusable Cotton Pads (10)|Washable rounds.|199|⚪
-FEET|Pumice Stone|Gentle exfoliation.|99|🪨
-BATH|Organic Cotton Towel|Large and absorbent.|499|🧖`,
-"Study & Work": `STATIONERY|Gel Pens (Pack of 10)|Smooth 0.5 mm tips.|199|🖋️
-DESK|LED Desk Lamp|Three brightness levels.|899|💡
-FILING|Document Folder Set|Five A4 folders.|249|📁
-STATIONERY|Geometry Box|Compass, protractor and more.|179|📐
-DESK|Desk Whiteboard|With marker and eraser.|449|📋
-DESK|Binder Clips (Assorted)|Tin of forty.|149|🖇️`,
-"Healthy Bites": `SNACK|Roasted Quinoa Puffs (80g)|Light crunch.|149|🍿
-SWEET|Fig and Nut Bites (200g)|No added sugar.|379|🍬
-DRINK|Hibiscus Infusion (20 bags)|Caffeine free.|229|🌺
-SNACK|Banana Chips (150g)|Coconut oil fried.|139|🍌
-SPREAD|Peanut Butter (350g)|Unsweetened.|269|🥜
-SEEDS|Seed Mix (200g)|Flax, chia and sunflower.|259|🌻`
-};
-Object.entries(MORE_ROWS).forEach(([name, block]) => {
-  ZIGZOO_STORE.categories[name].items.push(
-    ...block.split("\n").map((line) => {
-      const [badge, title, desc, price, emoji] = line.split("|");
-      return { badge, title, desc, price: Number(price), img: emojiArt(emoji) };
-    })
-  );
+Object.entries(REAL_PRODUCTS).forEach(([name, rows]) => {
+  const items = rows.map(([brand, title, desc, price, img]) => ({
+    badge: brand.toUpperCase(), title, desc, price, q: title, img: img || ""
+  }));
+  if (ESSENTIAL_META[name]) ZIGZOO_STORE.categories[name] = { ...ESSENTIAL_META[name], items };
+  else ZIGZOO_STORE.categories[name].items.push(...items);
 });
 
 // ============================================================================

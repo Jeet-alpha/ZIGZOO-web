@@ -247,7 +247,7 @@ window.addEventListener("DOMContentLoaded", () => {
           <article class="catalog-card" data-source="gamersZone" data-index="${i}">
             <div class="catalog-img-wrap">
               <span class="catalog-cat-badge">${item.category}</span>
-              <img src="${item.img}" alt="${item.title}" />
+              ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : ""}
             </div>
             <h3 class="catalog-card-title">${item.title}</h3>
             <p class="catalog-card-desc">${item.desc}</p>
@@ -265,7 +265,11 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function sizeCheck(item) {
-    if (!item.w) return "";
+    if (!item.w) {
+      if (!item.q) return "";
+      const q = encodeURIComponent(item.q);
+      return `<p class="buy-row"><a class="buy-link" target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/search?q=${q}">Flipkart</a> <a class="buy-link" target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/s?k=${q}">Amazon</a></p>`;
+    }
     const cm = (mm) => +(mm / 10).toFixed(2);
     return `<p class="ts-dims">${item.w} × ${item.h} × ${item.d} mm<br>${cm(item.w)} × ${cm(item.h)} × ${cm(item.d)} cm (W × H × D)</p>
       <button type="button" class="size-btn" data-ar="${item.key}">📐 Check Real Size (1:1 AR)</button>`;
@@ -445,7 +449,7 @@ window.addEventListener("DOMContentLoaded", () => {
         <article class="catalog-card" data-source="categories" data-cat="${categoryName}" data-index="${i}">
           <div class="catalog-img-wrap">
             <span class="catalog-cat-badge">${item.badge}</span>
-            <img src="${item.img}" alt="${item.title}" />
+            ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : ""}
           </div>
           <h3 class="catalog-card-title">${item.title}</h3>
           <p class="catalog-card-desc">${item.desc}</p>
@@ -534,7 +538,7 @@ window.addEventListener("DOMContentLoaded", () => {
         <article class="catalog-card" data-search-idx="${i}">
           <div class="catalog-img-wrap">
             <span class="catalog-cat-badge">${item.badge}</span>
-            <img src="${item.img}" alt="${item.title}" />
+            ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : ""}
           </div>
           <h3 class="catalog-card-title">${item.title}</h3>
           <p class="catalog-card-desc">${item.desc}</p>
@@ -1034,7 +1038,7 @@ window.addEventListener("DOMContentLoaded", () => {
         return `
           <div class="vs-item-card">
             <div class="vs-item-img">
-              <img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" />
+              ${item.img ? `<img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" />` : ""}
             </div>
             <h4 class="vs-item-title">${escapeHTML(item.title)}</h4>
             <span class="vs-item-price">${formatPrice(item.price)}</span>
@@ -1179,7 +1183,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    inspectImg.src = product.img;
+    if (product.img) inspectImg.src = product.img; else inspectImg.removeAttribute("src");
     inspectImg.alt = product.title;
     inspectImgStage.classList.remove("is-zoomed");
     inspectImg.style.transformOrigin = "center center";
@@ -1473,34 +1477,34 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================================
-  //  14. ZIGGY CONCIERGE AI MODAL
+  //  14. ZORI CONCIERGE AI MODAL
   // ============================================================================
-  const ziggyModal = document.getElementById("ziggyModal");
-  const askZiggyNavBtn = document.querySelector(".AI-btn");
+  const zoriModal = document.getElementById("zoriModal");
+  const askZoriNavBtn = document.querySelector(".AI-btn");
   const launchTerminalBtn = document.getElementById("launchTerminalBtn");
-  const ziggyCloseBtn = document.getElementById("ziggyCloseBtn");
-  const ziggyChatFeed = document.getElementById("ziggyChatFeed");
-  const ziggyForm = document.getElementById("ziggyForm");
-  const ziggyInput = document.getElementById("ziggyInput");
+  const zoriCloseBtn = document.getElementById("zoriCloseBtn");
+  const zoriChatFeed = document.getElementById("zoriChatFeed");
+  const zoriForm = document.getElementById("zoriForm");
+  const zoriInput = document.getElementById("zoriInput");
 
-  function openZiggyModal() {
-    if (!ziggyModal) return;
-    ziggyModal.hidden = false;
+  function openZoriModal() {
+    if (!zoriModal) return;
+    zoriModal.hidden = false;
     document.body.style.overflow = "hidden";
-    if (ziggyInput) ziggyInput.focus();
+    if (zoriInput) zoriInput.focus();
   }
-  function closeZiggyModal() {
-    if (!ziggyModal) return;
-    ziggyModal.hidden = true;
+  function closeZoriModal() {
+    if (!zoriModal) return;
+    zoriModal.hidden = true;
     document.body.style.overflow = "";
   }
-  function handleZiggyQuery(q) {
+  function handleZoriQuery(q) {
     const clean = q.trim();
-    if (!clean || !ziggyChatFeed) return;
+    if (!clean || !zoriChatFeed) return;
     const userMsg = document.createElement("div");
-    userMsg.className = "ziggy-msg user-msg";
+    userMsg.className = "zori-msg user-msg";
     userMsg.textContent = clean;
-    ziggyChatFeed.appendChild(userMsg);
+    zoriChatFeed.appendChild(userMsg);
     const key = clean.toLowerCase();
     let reply = "✨ Everything in the <strong>ZIGZOO</strong> catalog is bench-tested and dispatches within 24–48h in plastic-free kraft wrap! Tap <strong>CO-SHOP</strong> in the navbar to invite a friend via WebRTC.";
     if (key.includes("winter") || key.includes("gift")) reply = `❄️ Our <strong>Winter Comfort Hamper (${formatPrice(ZIGZOO_STORE.winterSale.bundlePrice)})</strong> includes a Monte Carlo Merino Muffler, Vahdam Darjeeling Tea, Soy Candle & Jockey Thermal Socks!`;
@@ -1508,21 +1512,21 @@ window.addEventListener("DOMContentLoaded", () => {
     else if (key.includes("deliver") || key.includes("time")) reply = `🚚 Dispatched within <strong>24–48 hours</strong> from Kolkata & Bengaluru! Free shipping on orders over ${formatPrice(999)}.`;
 
     setTimeout(() => {
-      ziggyChatFeed.insertAdjacentHTML("beforeend", `<div class="ziggy-msg bot-msg">${reply}</div>`);
-      ziggyChatFeed.scrollTop = ziggyChatFeed.scrollHeight;
+      zoriChatFeed.insertAdjacentHTML("beforeend", `<div class="zori-msg bot-msg">${reply}</div>`);
+      zoriChatFeed.scrollTop = zoriChatFeed.scrollHeight;
     }, 300);
   }
 
-  if (askZiggyNavBtn) askZiggyNavBtn.addEventListener("click", openZiggyModal);
-  if (launchTerminalBtn) launchTerminalBtn.addEventListener("click", openZiggyModal);
-  if (ziggyCloseBtn) ziggyCloseBtn.addEventListener("click", closeZiggyModal);
-  if (ziggyModal) ziggyModal.addEventListener("click", (e) => { if (e.target === ziggyModal) closeZiggyModal(); });
-  document.querySelectorAll(".prompt-pill").forEach((pill) => pill.addEventListener("click", () => handleZiggyQuery(pill.dataset.prompt || pill.textContent)));
-  if (ziggyForm && ziggyInput) {
-    ziggyForm.addEventListener("submit", (e) => {
+  if (askZoriNavBtn) askZoriNavBtn.addEventListener("click", openZoriModal);
+  if (launchTerminalBtn) launchTerminalBtn.addEventListener("click", openZoriModal);
+  if (zoriCloseBtn) zoriCloseBtn.addEventListener("click", closeZoriModal);
+  if (zoriModal) zoriModal.addEventListener("click", (e) => { if (e.target === zoriModal) closeZoriModal(); });
+  document.querySelectorAll(".prompt-pill").forEach((pill) => pill.addEventListener("click", () => handleZoriQuery(pill.dataset.prompt || pill.textContent)));
+  if (zoriForm && zoriInput) {
+    zoriForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      handleZiggyQuery(ziggyInput.value);
-      ziggyInput.value = "";
+      handleZoriQuery(zoriInput.value);
+      zoriInput.value = "";
     });
   }
 
@@ -1656,7 +1660,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (e.key !== "Escape") return;
     if (inspectBackdrop && !inspectBackdrop.hidden) closeProductInspector();
     if (bagBackdrop && !bagBackdrop.hidden) closeBagDrawer();
-    if (ziggyModal && !ziggyModal.hidden) closeZiggyModal();
+    if (zoriModal && !zoriModal.hidden) closeZoriModal();
     if (profileBackdrop && !profileBackdrop.hidden) closeProfileDrawer();
     if (p2pBackdrop && !p2pBackdrop.hidden) closeP2pDrawer();
   });
@@ -1668,7 +1672,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const SELECTOR = [
-    ".deals-header", ".deal-card", ".ziggy-banner",
+    ".deals-header", ".deal-card", ".zori-banner",
     ".spotlights-header", ".spotlight-card",
     ".standard-header", ".standard-card",
     ".essential-header", ".essential-card",
@@ -2272,7 +2276,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // Friendly stand-ins when image-1.png or hero-video.mp4 aren't next to the page.
   const heroImg = document.querySelector(".hero-product-img");
-  const standIn = () => { heroImg.removeEventListener("error", standIn); heroImg.src = emojiArt("📱"); };
+  const standIn = () => { heroImg.removeEventListener("error", standIn); heroImg.removeAttribute("src"); };
   if (heroImg.complete && !heroImg.naturalWidth) standIn();
   else heroImg.addEventListener("error", standIn);
 
