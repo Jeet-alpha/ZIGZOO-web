@@ -273,24 +273,24 @@ const ZIGZOO_STORE = {
       items: [
         {
           badge: "MACBOOK",
-          title: "Apple MacBook Air M3 (13-inch, 16GB/256GB)",
+          title: "Apple MacBook Air M5 (13-inch, 16GB/256GB)",
           desc: "Liquid Retina display, 18-hour battery life & fanless aluminum body.",
           price: 104990,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/MacBook_Air_13-inch_%28M3%29.jpg/600px-MacBook_Air_13-inch_%28M3%29.jpg"
+          img: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kKQjKzW1L._AC_UY436_FMwebp_QL65_.jpg"
         },
         {
           badge: "WINDOWS",
-          title: "ASUS Zenbook 14 OLED (Core Ultra 7)",
+          title: "ASUS Zenbook A14 OLED (Core Ultra 7)",
           desc: "1.2kg ultra-light 120Hz 3K OLED touchscreen creator laptop.",
           price: 96990,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/ASUS_ZenBook_14.jpg/600px-ASUS_ZenBook_14.jpg"
+          img: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61wUVRWATpL._AC_UY436_FMwebp_QL65_.jpg"
         },
         {
           badge: "HUB",
           title: "Anker 555 8-in-1 USB-C Hub",
           desc: "4K 60Hz HDMI, 100W PD pass-through, 1Gbps Ethernet & SD card slots.",
           price: 4299,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/USB-C_Multiport_Adapter.jpg/600px-USB-C_Multiport_Adapter.jpg"
+          img: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61616AOQjqL._AC_UY436_FMwebp_QL65_.jpg"
         }
       ]
     },
@@ -469,18 +469,18 @@ const REAL_PRODUCTS = {
   ["Samsung", "Samsung Galaxy Z TriFold (16GB/512GB)", "10-inch tri-fold Dynamic LTPO AMOLED 2X display, Snapdragon 8 Elite, 200MP triple camera, and 5600mAh battery.", 399999, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF_bJoxjI9L2gRiAX15FAbHXdTD2dogBWrg4jGSRJe4A&s"],
  ],
  "Laptops": [
-  ["Logitech", "Logitech M331 Silent Plus Wireless Mouse", "Silent clicks with 24-month battery life.", 1295, ""],
-  ["Logitech", "Logitech K380 Multi-Device Bluetooth Keyboard", "Slim keyboard that pairs with three devices.", 2995, ""],
-  ["SanDisk", "SanDisk Extreme Portable SSD 1TB", "Rugged portable SSD with USB-C.", 9999, ""],
-  ["Acer", "Acer EK220Q 21.5-inch Full HD Monitor", "IPS-style VA panel, 75Hz, VGA and HDMI.", 5499, ""],
-  ["Logitech", "Logitech C270 HD Webcam", "720p video calling with built-in mic.", 2295, ""],
-  ["Havit", "Havit HV-F2056 Laptop Cooling Pad", "Three-fan cooler for 15.6-inch laptops.", 1299, ""],
-  ["TP-Link", "TP-Link Archer T3U Plus WiFi Adapter", "Dual-band USB 3.0 Wi-Fi adapter.", 1399, ""],
-  ["Seagate", "Seagate One Touch 2TB External Hard Drive", "Portable USB 3.0 backup drive.", 6999, ""],
-  ["HP", "HP 330 Wireless Keyboard and Mouse Combo", "Full-size keyboard with wireless mouse.", 1299, ""],
-  ["Epson", "Epson EcoTank L3250 Wi-Fi Printer", "Ink tank all-in-one print, scan and copy.", 14999, ""],
-  ["Amazon", "AmazonBasics 15.6-inch Laptop Sleeve", "Padded neoprene sleeve.", 799, ""],
-  ["Portronics", "Portronics My Buddy Plus Laptop Stand", "Adjustable foldable laptop stand.", 1099, ""]
+  ["Logitech", "Logitech MX Master 3S Wireless Performance Mouse", "8000 DPI sensor, quiet clicks, and MagSpeed scrolling.", 6694, "https://m.media-amazon.com/images/I/31HdDbfMBrL._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg"],
+  ["Keychron", "Keychron K2 Pro QMK/VIA Wireless Mechanical Keyboard", "Hot-swappable RGB mechanical keyboard with multi-device Bluetooth.", 13499, "https://m.media-amazon.com/images/I/71sZo6v1LUL._SX425_AIweblab1392912,T1_.jpg"],
+  ["Samsung", "Samsung T7 Shield 1TB Portable SSD", "IP65 rugged USB 3.2 Gen 2 SSD with 1050 MB/s read speed.", 11199, "https://m.media-amazon.com/images/I/21P9OQ39DRL._SX300_SY300_QL70_FMwebp_AIweblab1392912,T1_.jpg"],
+  ["LG", "LG UltraGear 24GS60F 23.8-inch FHD Gaming Monitor", "180Hz IPS panel, 1ms response time, HDR10 and FreeSync.", 9999, "https://m.media-amazon.com/images/I/51tdro4drML._SY300_SX300_QL70_FMwebp_AIweblab1392912,T1_.jpg"],
+  ["Logitech", "Logitech Brio 100 Full HD 1080p Webcam", "Auto-light balance webcam with built-in privacy shutter.", 3995, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41aggNRfuYL._AC_UY218_.jpg"],
+  ["KLIM", "KLIM Wind Laptop Cooling Pad", "Four high-speed silent fans for 11 to 16-inch laptops.", 3999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81XBV-I61xL._AC_UY218_.jpg"],
+  ["TP-Link", "TP-Link Archer TX20U Plus AX1800 Wi-Fi 6 Adapter", "Dual-band high-gain USB 3.0 Wi-Fi 6 adapter.", 2499, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41JIi1KdxnL._AC_UY218_.jpg"],
+  ["Western Digital", "WD My Passport 2TB Portable External Hard Drive", "USB 3.2 Gen 1 drive with hardware encryption.", 7499, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/510+J06fz0L._AC_UY218_.jpg"],
+  ["Dell", "Dell KM7321W Premier Multi-Device Wireless Combo", "4000 DPI mouse and full-size keyboard with 36-month battery.", 5499, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bjej3ZelL._AC_UY218_.jpg"],
+  ["Brother", "Brother DCP-T525W All-in-One Ink Tank Wi-Fi Printer", "High-yield wireless colour print, scan, and copy.", 13999, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61a2ix7-rZL._AC_UY218_.jpg"],
+  ["tomtoc", "tomtoc 360 Protective 15.6-inch Laptop Sleeve", "CornerArmor shockproof sleeve with YKK zippers.", 2499, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91DvQBniLeL._AC_UY218_.jpg"],
+  ["Dyazo", "Dyazo 6-Angle Adjustable Aluminum Laptop Riser Stand", "Ventilated ergonomic foldable aluminum stand.", 351, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61kBmC8NfGL._AC_UY218_.jpg"]
  ],
  "Utilities": [
   ["Milton", "Milton Thermosteel Flip Lid Flask 1000ml", "Double-wall steel flask keeps drinks hot or cold.", 899, ""],
