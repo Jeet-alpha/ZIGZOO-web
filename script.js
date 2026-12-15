@@ -265,11 +265,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function sizeCheck(item) {
-    if (!item.w) {
-      if (!item.q) return "";
-      const q = encodeURIComponent(item.q);
-      return `<p class="buy-row"><a class="buy-link" target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/search?q=${q}">Flipkart</a> <a class="buy-link" target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/s?k=${q}">Amazon</a></p>`;
-    }
+    if (!item.w) return "";
     const cm = (mm) => +(mm / 10).toFixed(2);
     return `<p class="ts-dims">${item.w} × ${item.h} × ${item.d} mm<br>${cm(item.w)} × ${cm(item.h)} × ${cm(item.d)} cm (W × H × D)</p>
       <button type="button" class="size-btn" data-ar="${item.key}">📐 Check Real Size (1:1 AR)</button>`;

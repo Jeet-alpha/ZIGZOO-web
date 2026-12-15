@@ -337,14 +337,14 @@ const ZIGZOO_STORE = {
           title: "Monte Carlo Pure Merino Wool Muffler",
           desc: "Classic woven Himalayan wool scarf for crisp winter mornings.",
           price: 799,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Wool_scarf_folded.jpg/600px-Wool_scarf_folded.jpg"
+          img: "https://m.media-amazon.com/images/I/61WIX4tK3TL._AC_UL640_FMwebp_QL65_.jpg"
         },
         {
-          badge: "ESSENTIAL",
-          title: "Jockey Thermal Merino Crew Socks (2-Pack)",
-          desc: "Stay-dry brushed cotton-wool blend with reinforced heel.",
-          price: 379,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wool_socks.jpg/600px-Wool_socks.jpg"
+          badge: "PREMIUM",
+          title: "Pure Cashmere Ribbed Watch Cap",
+          desc: "100% Grade-A Mongolian cashmere with double-layer warmth.",
+          price: 2499,
+          img: "https://m.media-amazon.com/images/I/71eG3VKjgnL._AC_UL640_FMwebp_QL65_.jpg"
         }
       ]
     },
@@ -364,14 +364,14 @@ const ZIGZOO_STORE = {
           title: "Rusabl Organic Bamboo Toothbrush Kit",
           desc: "Charcoal-infused soft bristles with copper tongue cleaner.",
           price: 349,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Bamboo_toothbrushes.jpg/600px-Bamboo_toothbrushes.jpg"
+          img: "https://m.media-amazon.com/images/I/71vrpja6qBL._AC_UL640_FMwebp_QL65_.jpg"
         },
         {
           badge: "CLEANSER",
           title: "Cetaphil Gentle Skin Cleanser (250ml)",
           desc: "Soap-free hydrating face wash for dry to normal sensitive skin.",
           price: 575,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Facial_cleanser_pump_bottle.jpg/600px-Facial_cleanser_pump_bottle.jpg"
+          img: "https://m.media-amazon.com/images/I/71O+4es6W3L._AC_UL640_FMwebp_QL65_.jpg"
         }
       ]
     },
@@ -418,14 +418,14 @@ const ZIGZOO_STORE = {
           title: "IKEA KYRRE Birch Plywood Stool",
           desc: "Stackable 3-legged Scandinavian bent-birch stool.",
           price: 1490,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Wooden_three-legged_stool.jpg/600px-Wooden_three-legged_stool.jpg"
+          img: "https://m.media-amazon.com/images/I/61VeRcKVtAL._AC_UL640_FMwebp_QL65_.jpg"
         },
         {
           badge: "STORAGE",
           title: "Solimo Engineered Wood Cube Shelf",
           desc: "Modular 3-tier open bookcase & vinyl record organizer.",
           price: 2499,
-          img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Wooden_bookshelf_cube.jpg/600px-Wooden_bookshelf_cube.jpg"
+          img: "https://m.media-amazon.com/images/I/51DFYdrbxRL._AC_UL640_FMwebp_QL65_.jpg"
         }
       ]
     }
@@ -531,11 +531,12 @@ const REAL_PRODUCTS = {
   ["Yuval Noah Harari", "Nexus: A Brief History of Information Networks", "By Yuval Noah Harari. How information shaped human power and AI.", 699, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31crlfRLRZL._AC_UY218_.jpg"],
   ["Arundhati Roy", "Mother Mary Comes to Me", "By Arundhati Roy. Acclaimed memoir on family, art, and resilience.", 599, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51EaqBT+ywL._AC_UY218_.jpg"],
   ["Mustafa Suleyman", "The Coming Wave", "By Mustafa Suleyman. AI, synthetic biology, and the future of containment.", 599, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81whppfypOL._AC_UY218_.jpg"],
-  ["Hector Garcia", "Ikigai: The Japanese Secret to a Long and Happy Life", "By Héctor García and Francesc Miralles.", 350, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71G9N18TFhL._AC_UY218_.jpg"],
+  ["Ankur Warikoo", "Do Epic Shit", "By Ankur Warikoo.", 299, "https://m.media-amazon.com/images/I/61kRkfsIMUL._AC_UY436_FMwebp_QL65_.jpg"],
   ["Kiran Desai", "The Loneliness of Sonia and Sunny", "By Kiran Desai. Sweeping novel spanning continents and generations.", 699, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81QDh7DgZgL._AC_UY218_.jpg"],
   ["Carlo Rovelli", "Seven Brief Lessons on Physics", "By Carlo Rovelli. Accessible guide to modern physics and relativity.", 350, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/817qa-aY0AL._AC_UY218_.jpg"],
   ["Ichiro Kishimi", "The Courage to Be Disliked", "By Ichiro Kishimi and Fumitake Koga. Adlerian psychology guide.", 399, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81bI2vfQ7oL._AC_UY218_.jpg"],
-  ["Banu Mushtaq", "Heart Lamp: Selected Stories", "By Banu Mushtaq, translated by Deepa Bhasthi.", 450, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81RZcbuw5UL._AC_UY218_.jpg"]
+  ["Banu Mushtaq", "Heart Lamp: Selected Stories", "By Banu Mushtaq, translated by Deepa Bhasthi.", 450, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81RZcbuw5UL._AC_UY218_.jpg"],
+  ["Cal Newport", "Deep Work: Rules for Focused Success in a Distracted World", "By Cal Newport. A practical guide to focused, distraction-free work.", 399, "https://m.media-amazon.com/images/I/51HybJGpZ4L._AC_UY436_FMwebp_QL65_.jpg"]
  ],
  "Furniture": [
   ["Herman Miller", "Herman Miller Aeron Ergonomic Office Chair", "PostureFit SL lumbar support with breathable 8Z Pellicle mesh.", 115000, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71zxTr4jqNL._AC_UL320_.jpg"],
@@ -642,7 +643,7 @@ const ESSENTIAL_META = {
 
 Object.entries(REAL_PRODUCTS).forEach(([name, rows]) => {
   const items = rows.map(([brand, title, desc, price, img]) => ({
-    badge: brand.toUpperCase(), title, desc, price, q: title, img: img || ""
+    badge: brand.toUpperCase(), title, desc, price, img: img || ""
   }));
   if (ESSENTIAL_META[name]) ZIGZOO_STORE.categories[name] = { ...ESSENTIAL_META[name], items };
   else ZIGZOO_STORE.categories[name].items.push(...items);
