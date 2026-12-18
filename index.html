@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body id="body">
   <div class="loader" id="loader" role="status" aria-label="Loading ZIGZOO">
@@ -20,9 +20,7 @@
     <div class="loader-msg" aria-hidden="true"><span>STOCKING THE SHELVES…</span><span>CALIBRATING THE RULERS…</span><span>OPENING THE STORE ✓</span></div>
   </div>
 
-  <!-- =====================================================
-       STICKY NAVBAR + CATEGORIES BAR
-       ===================================================== -->
+  <!-- STICKY NAVBAR + CATEGORIES BAR -->
   <div class="top-sticky-header">
     <header class="navbar">
       <div class="logo-section" id="logoHomeBtn" role="button" tabindex="0">
@@ -59,8 +57,17 @@
           <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
 
+        <button type="button" class="settings-btn sound-toggle-btn" id="soundToggleBtn" aria-label="Button click sound" aria-pressed="true" title="Button sound: ON">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <!-- Profile button: round avatar + green online dot.
+             Add your picture later by putting its URL in the empty src="" below.
+             The image is decorative (alt=""), because the button already has aria-label="Profile". -->
         <button type="button" class="profile-btn" aria-label="Profile">
-          <span class="coin-inner">X</span>
+          <span class="profile-avatar">
+            <img class="profile-avatar-img" src="Profile-image.png" alt="Profile image">
+          </span>
           <span class="status-dot"></span>
         </button>
       </div>
@@ -80,9 +87,7 @@
     </div>
   </div>
 
-  <!-- =====================================================
-1. "HOME" HOMEPAGE VIEW (ALL HOME SECTIONS INSIDE)
-       ===================================================== -->
+  <!-- 1. "HOME" HOMEPAGE VIEW (ALL HOME SECTIONS INSIDE) -->
   <div id="homeView">
 
     <!-- HERO FRAME -->
@@ -141,7 +146,7 @@
       </div>
 
       <button type="button" class="terminal-btn" id="launchTerminalBtn">
-        LAUNCH TERMINAL_
+        LAUNCH ZORI
       </button>
     </section>
 
@@ -149,7 +154,6 @@
     <section class="spotlights-section">
       <div class="spotlights-header">
         <div class="spotlights-title-group">
-          <span class="section-tag">02 // MAKER STORIES</span>
           <h2 class="spotlights-heading">SPOTLIGHTS</h2>
         </div>
         <span class="spotlights-subtitle">SMALL BATCH // DIRECT FROM STUDIO</span>
@@ -166,7 +170,6 @@
     <section class="standard-section">
       <div class="standard-header">
         <div class="standard-title-group">
-          <span class="standard-tag">03 // QUALITY PROTOCOL</span>
           <h2 class="standard-heading">THE ZIGZOO STANDARD</h2>
         </div>
         <span class="standard-subtitle">TESTED BEFORE LISTED</span>
@@ -201,10 +204,9 @@
 
         <article class="standard-card">
           <div class="step-badge badge-coral">04</div>
-          <h3 class="standard-card-title">Direct Maker Split</h3>
+          <h3 class="standard-card-title">Smart Product Discovery</h3>
           <p class="standard-card-desc">
-            78% of every artisan craft sale goes straight back to the potter, weaver, or metalworker who made it.
-          </p>
+Explore curated collections, discover interesting products, and find useful product details — all in one place.          </p>
         </article>
       </div>
     </section>
@@ -213,7 +215,6 @@
     <section class="essential-section">
       <div class="essential-header">
         <div class="essential-title-group">
-          <span class="essential-tag">04 // DAILY PROVISIONS</span>
           <h2 class="essential-heading">ESSENTIAL STORE</h2>
         </div>
         <span class="essential-pill-badge">RESTOCKED EVERY MORNING</span>
@@ -290,7 +291,6 @@
     <section class="catalog-section">
       <div class="catalog-header">
         <div class="catalog-title-group">
-          <span class="catalog-tag">05 // COMPLETE CATALOG</span>
           <h2 class="catalog-heading">GAMER'S ZONE</h2>
         </div>
         <span class="catalog-subtitle">HIGH-FPS RIGS &amp; PRO PERIPHERALS</span>
@@ -305,7 +305,6 @@
     <section class="bookshelf-section">
       <div class="bookshelf-header">
         <div class="bookshelf-title-group">
-          <span class="bookshelf-tag">06 // READING ROOM</span>
           <h2 class="bookshelf-heading">THE ZIGZOO BOOKSHELF</h2>
         </div>
         <span class="bookshelf-subtitle">TAP ANY SPINE TO PULL OFF SHELF</span>
@@ -425,9 +424,7 @@
 
   </div> <!-- END OF #homeView -->
 
-  <!-- =====================================================
-2. DYNAMIC CATEGORY & SEARCH RESULTS VIEW
-       ===================================================== -->
+  <!-- 2. DYNAMIC CATEGORY & SEARCH RESULTS VIEW -->
   <section id="categoryView" class="category-view-section" hidden>
     <div class="category-banner-card">
       <div class="category-banner-left">
@@ -445,9 +442,7 @@
     <div class="category-products-grid" id="categoryProductsGrid"></div>
   </section>
 
-  <!-- =====================================================
-       FOOTER & COLLECTOR'S BULLETIN SECTION
-       ===================================================== -->
+  <!-- FOOTER & COLLECTOR'S BULLETIN SECTION -->
   <footer class="zigzoo-footer">
     <div class="footer-container">
 
@@ -487,9 +482,9 @@
         </div>
 
         <div class="footer-pills-group">
-          <a href="#" class="footer-pill-btn">FACEBOOK</a>
-          <a href="#" class="footer-pill-btn">INSTAGRAM</a>
-          <a href="#" class="footer-pill-btn">X / TWITTER</a>
+          <a href="https://www.facebook.com" class="footer-pill-btn" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+          <a href="https://www.instagram.com" class="footer-pill-btn" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+          <a href="https://x.com" class="footer-pill-btn" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
           <button type="button" class="footer-top-btn" id="backToTopBtn">
             BACK TO TOP &uarr;
           </button>
@@ -504,9 +499,7 @@
     </div>
   </footer>
 
-  <!-- =====================================================
-       ZERO-BACKEND P2P CO-SHOPPING ROOM DRAWER (WEBRTC)
-       ===================================================== -->
+  <!-- ZERO-BACKEND P2P CO-SHOPPING ROOM DRAWER (WEBRTC) -->
   <div class="p2p-backdrop" id="p2pBackdrop" hidden>
     <aside class="p2p-drawer" role="dialog" aria-modal="true" aria-labelledby="p2pDrawerTitle">
       
@@ -540,9 +533,6 @@
           </div>
 
           <div class="p2p-toggles-grid">
-            <button type="button" class="p2p-demo-btn" id="p2pDemoToggleBtn">
-              <i class="fa-solid fa-robot"></i> SIMULATE FRIEND (DEMO)
-            </button>
             <button type="button" class="p2p-follow-btn" id="p2pFollowToggleBtn">
               <i class="fa-solid fa-location-crosshairs"></i> FOLLOW FRIEND: OFF
             </button>
@@ -587,7 +577,7 @@
 
           <div class="p2p-chat-messages" id="p2pChatMessages">
             <div class="p2p-chat-msg system-msg">
-              Share your link or tap <strong>Simulate Friend (Demo)</strong> to see live multiplayer cursors, category/scroll tracking, variant sync &amp; shared cart!
+              Share your room link with a friend to unlock live multiplayer cursors, category &amp; scroll tracking, variant sync and a shared bag.
             </div>
           </div>
 
@@ -610,9 +600,7 @@
   </div>
   <div class="p2p-reaction-stage" id="p2pReactionStage" aria-hidden="true"></div>
 
-  <!-- =====================================================
-       PRODUCT INSPECTOR MODAL WINDOW (WITH COLOR & EDITION VARIANTS)
-       ===================================================== -->
+  <!-- PRODUCT INSPECTOR MODAL WINDOW (WITH COLOR & EDITION VARIANTS) -->
   <div class="inspect-backdrop" id="inspectBackdrop" hidden>
     <div class="inspect-window" role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
       
@@ -716,16 +704,14 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       SHARED P2P SHOPPING BAG DRAWER WINDOW (YOUR_BAG)
-       ===================================================== -->
+  <!-- SHARED P2P SHOPPING BAG DRAWER WINDOW (YOUR_BAG) -->
   <div class="bag-backdrop" id="bagBackdrop" hidden>
     <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
       
       <div class="bag-topbar">
         <div class="bag-topbar-left">
           <span class="bag-os-pill">SHARED_BAG</span>
-          <h2 class="bag-drawer-title" id="bagDrawerTitle">STUDIO CART (<span id="bagDrawerCount">0</span>)</h2>
+          <h2 class="bag-drawer-title" id="bagDrawerTitle">YOUR BAG (<span id="bagDrawerCount">0</span>)</h2>
         </div>
         <button type="button" class="bag-close-btn" id="bagCloseBtn" aria-label="Close shopping bag">
           <i class="fa-solid fa-xmark"></i>
@@ -744,7 +730,7 @@
       <div class="bag-items-list" id="bagItemsList">
         <div class="bag-empty-state" id="bagEmptyState">
           <div class="empty-bag-icon">🛍️</div>
-          <h3>Your shared studio bag is empty.</h3>
+          <h3>Your shared bag is empty.</h3>
           <p>Tap <strong>+ BAG</strong> on any object, book, or winter bundle—items sync live with your co-shopping friend.</p>
           <button type="button" class="bag-continue-btn" id="bagContinueBtn">
             EXPLORE STORE &rarr;
@@ -781,9 +767,7 @@
     </aside>
   </div>
 
-  <!-- =====================================================
-       ZORI_CONCIERGE.EXE AI MODAL WINDOW
-       ===================================================== -->
+  <!-- ZORI_CONCIERGE.EXE AI MODAL WINDOW -->
   <div class="zori-backdrop" id="zoriModal" hidden>
     <div class="zori-window" role="dialog" aria-modal="true" aria-labelledby="zoriExeTitle">
       
@@ -793,7 +777,7 @@
             <span>🤖</span>
           </div>
           <div class="zori-win-titles">
-            <h2 class="zori-exe-title" id="zoriExeTitle">ZORI_CONCIERGE.EXE</h2>
+            <h2 class="zori-exe-title" id="zoriExeTitle">ZORI</h2>
             <span class="zori-ready-status">&bull; READY FOR QUERIES</span>
           </div>
         </div>
@@ -843,9 +827,7 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       MEMBER PROFILE DRAWER WINDOW
-       ===================================================== -->
+  <!-- MEMBER PROFILE DRAWER WINDOW -->
   <div class="profile-backdrop" id="profileBackdrop" hidden>
     <aside class="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle">
       
@@ -863,8 +845,12 @@
 
         <div class="profile-card profile-identity-card">
           <div class="profile-user-row">
+            <!-- Big profile picture: same round avatar as the navbar button.
+                 Put your picture URL in the empty src="" below (use the same URL as in the navbar). -->
             <div class="profile-big-coin">
-              <div class="profile-big-coin-inner" id="profileBigInitial">X</div>
+              <span class="profile-avatar">
+                <img class="profile-avatar-img" src="Profile-image.png" alt="Profile image">
+              </span>
             </div>
 
             <div class="profile-user-meta">
@@ -948,9 +934,7 @@
     </aside>
   </div>
 
-  <!-- =====================================================
-       CUSTOM NEO-BRUTALIST MOUSE CURSOR
-       ===================================================== -->
+  <!-- CUSTOM NEO-BRUTALIST MOUSE CURSOR -->
   <div class="zigzoo-cursor" id="zigzooCursor" aria-hidden="true">
     <span class="zigzoo-cursor-dot"></span>
   </div>
@@ -1031,7 +1015,7 @@
     <button type="button" id="offlineDismiss">CONTINUE OFFLINE</button>
   </dialog>
   <div class="online-toast" id="onlineToast" role="status" hidden>✓ BACK ONLINE</div>
-  <script src="store-data.js"></script>
-  <script src="script.js"></script>
+  <script src="store-data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
